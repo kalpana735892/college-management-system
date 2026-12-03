@@ -18,7 +18,7 @@ try {
     students = [];
 }
 
-// MAKE SURE EVERY STUDENT HAS VALID DATA
+// VALIDATE STUDENT DATA
 students = students.map(student => ({
     name: String(student.name || ""),
     reg: String(student.reg || ""),
@@ -32,10 +32,14 @@ students = students.map(student => ({
     attendance: student.attendance === "Absent" ? "Absent" : "Present"
 }));
 
+let selectedStudentReg = "";
+
+// SAVE DATA
 function saveData() {
     localStorage.setItem("students", JSON.stringify(students));
 }
 
+// SAFE TEXT
 function safeText(value) {
     return String(value).replace(/[&<>"']/g, char => ({
         "&": "&amp;",
@@ -56,10 +60,8 @@ document.getElementById("loginForm").addEventListener("submit", function(event) 
 
     if (username === USERNAME && password === PASSWORD) {
         message.textContent = "";
-
         document.getElementById("loginPage").style.display = "none";
         document.getElementById("dashboardPage").style.display = "block";
-
         showSection("dashboard");
     } else {
         message.textContent = "Invalid Username or Password!";
@@ -92,7 +94,7 @@ function showSection(sectionId) {
     if (sectionId === "reports") displayReports();
 }
 
-// TOTAL MARKS
+// TOTAL
 function getTotal(student) {
     return student.marks.reduce((total, mark) => total + Number(mark), 0);
 }
@@ -117,6 +119,10 @@ function getRankedStudents() {
     return [...students].sort((a, b) => getTotal(b) - getTotal(a));
 }
 
+function getStudentRank(student) {
+    return getRankedStudents().findIndex(s => s.reg === student.reg) + 1;
+}
+
 // DASHBOARD
 function updateDashboard() {
     const container = document.getElementById("dashboardCards");
@@ -136,22 +142,18 @@ function updateDashboard() {
             <h3>Total Students</h3>
             <h2>${students.length}</h2>
         </div>
-
         <div class="card">
             <h3>Present Students</h3>
             <h2>${present}</h2>
         </div>
-
         <div class="card">
             <h3>Absent Students</h3>
             <h2>${absent}</h2>
         </div>
-
         <div class="card">
             <h3>Attendance Percentage</h3>
             <h2>${attendancePercentage.toFixed(2)}%</h2>
         </div>
-
         <div class="card">
             <h3>Top Rank Student</h3>
             <h2>${topStudent ? safeText(topStudent.name) : "No Students"}</h2>
@@ -161,11 +163,8 @@ function updateDashboard() {
 
 // ADD STUDENT
 function addStudent() {
-    const nameInput = document.getElementById("studentName");
-    const regInput = document.getElementById("studentReg");
-
-    const name = nameInput.value.trim();
-    const reg = regInput.value.trim();
+    const name = document.getElementById("studentName").value.trim();
+    const reg = document.getElementById("studentReg").value.trim();
 
     if (!name || !reg) {
         alert("Please enter student name and register number.");
@@ -177,16 +176,46 @@ function addStudent() {
         return;
     }
 
-    students.push({
+    const newStudent = {
         name: name,
         reg: reg,
         marks: [0, 0, 0, 0, 0],
         attendance: "Present"
-    });
+    };
+
+    students.push(newStudent);
+    selectedStudentReg = reg;
 
     saveData();
     displayStudents();
     updateDashboard();
+}
+
+// FIND ONE STUDENT
+function findStudent() {
+    const name = document.getElementById("searchStudentName").value.trim();
+    const reg = document.getElementById("searchStudentReg").value.trim();
+
+    if (!name || !reg) {
+        alert("Enter student name and register number.");
+        return;
+    }
+
+    const student = students.find(s =>
+        s.name.toLowerCase() === name.toLowerCase() &&
+        s.reg === reg
+    );
+
+    if (!student) {
+        selectedStudentReg = "";
+        displayStudents();
+        document.getElementById("studentSearchMessage").textContent =
+            "Student not found. Check the name and register number.";
+        return;
+    }
+
+    selectedStudentReg = student.reg;
+    displayStudents();
 }
 
 // STUDENT DETAILS
@@ -195,37 +224,52 @@ function displayStudents() {
     if (!container) return;
 
     container.innerHTML = `
+        <div class="card">
+            <h3>Find Student Details</h3>
+            <input type="text" id="searchStudentName"
+                placeholder="Enter Student Name">
+            <input type="text" id="searchStudentReg"
+                placeholder="Enter Register Number">
+            <button type="button" onclick="findStudent()">Find Student</button>
+            <p id="studentSearchMessage"></p>
+        </div>
+
         <div class="student-form card">
             <h3>Add New Student</h3>
             <input type="text" id="studentName" placeholder="Student Name">
             <input type="text" id="studentReg" placeholder="Register Number">
-            <button onclick="addStudent()">Add Student</button>
+            <button type="button" onclick="addStudent()">Add Student</button>
         </div>
     `;
 
-    if (students.length === 0) {
-        container.innerHTML += "<p>No students added yet.</p>";
-        return;
-    }
+    if (!selectedStudentReg) return;
 
-    getRankedStudents().forEach((student, index) => {
-        const percentage = getPercentage(student);
+    const student = students.find(s => s.reg === selectedStudentReg);
+    if (!student) return;
 
-        container.innerHTML += `
-            <div class="card">
-                <h3>${safeText(student.name)}</h3>
-                <p>Register Number: ${safeText(student.reg)}</p>
-                <p>Total Marks: ${getTotal(student)} / 500</p>
-                <p>Percentage: ${percentage.toFixed(2)}%</p>
-                <p>Grade: ${getGrade(percentage)}</p>
-                <p>Rank: ${index + 1}</p>
-                <p>Attendance: ${safeText(student.attendance)}</p>
-                <button onclick="deleteStudent('${encodeURIComponent(student.reg)}')">
-                    Delete Student
-                </button>
-            </div>
-        `;
-    });
+    const percentage = getPercentage(student);
+    const rank = getStudentRank(student);
+
+    container.innerHTML += `
+        <div class="card">
+            <h3>${safeText(student.name)}</h3>
+            <p>Register Number: ${safeText(student.reg)}</p>
+            <p>Subject 1: ${student.marks[0]}</p>
+            <p>Subject 2: ${student.marks[1]}</p>
+            <p>Subject 3: ${student.marks[2]}</p>
+            <p>Subject 4: ${student.marks[3]}</p>
+            <p>Subject 5: ${student.marks[4]}</p>
+            <p>Total Marks: ${getTotal(student)} / 500</p>
+            <p>Percentage: ${percentage.toFixed(2)}%</p>
+            <p>Grade: ${getGrade(percentage)}</p>
+            <p>Rank: ${rank}</p>
+            <p>Attendance: ${safeText(student.attendance)}</p>
+            <button type="button"
+                onclick="deleteStudent('${encodeURIComponent(student.reg)}')">
+                Delete Student
+            </button>
+        </div>
+    `;
 }
 
 // DELETE STUDENT
@@ -234,7 +278,8 @@ function deleteStudent(encodedReg) {
 
     if (!confirm("Are you sure you want to delete this student?")) return;
 
-    students = students.filter(student => student.reg !== reg);
+    students = students.filter(s => s.reg !== reg);
+    selectedStudentReg = "";
 
     saveData();
     displayStudents();
@@ -258,15 +303,13 @@ function displayMarks() {
 
             ${student.marks.map((mark, index) => `
                 <label>Subject ${index + 1}</label>
-                <input
-                    type="number"
-                    min="0"
-                    max="100"
+                <input type="number" min="0" max="100"
                     id="mark-${encodeURIComponent(student.reg)}-${index}"
                     value="${mark}">
             `).join("")}
 
-            <button onclick="saveMarks('${encodeURIComponent(student.reg)}')">
+            <button type="button"
+                onclick="saveMarks('${encodeURIComponent(student.reg)}')">
                 Save Marks
             </button>
         </div>
@@ -321,15 +364,12 @@ function displayAttendance() {
             <p>Register Number: ${safeText(student.reg)}</p>
 
             <select id="attendance-${encodeURIComponent(student.reg)}">
-                <option value="Present" ${student.attendance === "Present" ? "selected" : ""}>
-                    Present
-                </option>
-                <option value="Absent" ${student.attendance === "Absent" ? "selected" : ""}>
-                    Absent
-                </option>
+                <option value="Present" ${student.attendance === "Present" ? "selected" : ""}>Present</option>
+                <option value="Absent" ${student.attendance === "Absent" ? "selected" : ""}>Absent</option>
             </select>
 
-            <button onclick="saveAttendance('${encodeURIComponent(student.reg)}')">
+            <button type="button"
+                onclick="saveAttendance('${encodeURIComponent(student.reg)}')">
                 Save Attendance
             </button>
         </div>
