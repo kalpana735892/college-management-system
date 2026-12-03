@@ -5,8 +5,8 @@
 ========================================== */
 
 // LOGIN DETAILS
-const USERNAME = "kalpana";
-const PASSWORD = "kalpana@123";
+const USERNAME = "viji";
+const PASSWORD = "viji@123";
 
 // DEFAULT STUDENTS
 const defaultStudents = [
