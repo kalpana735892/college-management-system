@@ -234,6 +234,8 @@ function updateDashboard() {
 }
 
 // STUDENT DETAILS
+
+// STUDENT DETAILS
 function displayStudents() {
     const container = document.getElementById("studentCards");
 
@@ -243,11 +245,17 @@ function displayStudents() {
         <h2>Find Student</h2>
 
         <div class="student-search">
-            <input type="text" id="searchStudentName"
-                placeholder="Enter Student Name">
+            <input
+                type="text"
+                id="searchStudentName"
+                placeholder="Enter Student Name"
+            >
 
-            <input type="text" id="searchStudentReg"
-                placeholder="Enter Register Number">
+            <input
+                type="text"
+                id="searchStudentReg"
+                placeholder="Enter Register Number"
+            >
 
             <button type="button" onclick="findStudent()">
                 Find Student
@@ -260,18 +268,51 @@ function displayStudents() {
 
         <h2>Add New Student</h2>
 
-        <input type="text" id="newStudentName"
-            placeholder="Student Name">
+        <input
+            type="text"
+            id="newStudentName"
+            placeholder="Student Name"
+        >
 
-        <input type="text" id="newStudentReg"
-            placeholder="Register Number">
+        <input
+            type="text"
+            id="newStudentReg"
+            placeholder="Register Number"
+        >
 
         <button type="button" onclick="addStudent()">
             Add Student
         </button>
-
-        <div id="studentDetails"></div>
     `;
+}
+
+// FIND STUDENT
+function findStudent() {
+    const name = document.getElementById("searchStudentName")
+        .value.trim().toLowerCase();
+
+    const reg = document.getElementById("searchStudentReg")
+        .value.trim();
+
+    const student = students.find(s =>
+        s.name.trim().toLowerCase() === name &&
+        s.reg.trim() === reg
+    );
+
+    const message = document.getElementById("studentSearchMessage");
+
+    if (!name || !reg) {
+        message.textContent = "Enter student name and register number.";
+        return;
+    }
+
+    if (student) {
+        message.textContent = "Student found!";
+    } else {
+        message.textContent = "Student not found!";
+    }
+}
+
 
     displaySelectedStudent();
 }
