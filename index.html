@@ -1,13 +1,16 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><img src="Sri SRNM Student Performance Tracker.png" alt="SRI SRNM Polytechnic College"></title>
+
+    <title>SRI SRNM Polytechnic College - Student Management System</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <!-- LOGIN PAGE -->
@@ -22,7 +25,9 @@
         <div class="login-container">
 
             <div class="college-photo">
-                <img src="college.jpg" alt="SRI SRNM Polytechnic College">
+                <img
+                    src="Sri%20SRNM%20Student%20Performance%20Tracker.png"
+                    alt="SRI SRNM Polytechnic College">
             </div>
 
             <div class="login-box">
@@ -30,19 +35,29 @@
                 <p>Track Your Academic Journey</p>
 
                 <form id="loginForm">
-                    <input type="text" id="username"
-                        placeholder="Enter Username" required>
 
-                    <input type="password" id="password"
-                        placeholder="Enter Password" required>
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Enter Username"
+                        required>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter Password"
+                        required>
 
                     <button type="submit">LOGIN</button>
+
                     <p id="loginMessage"></p>
+
                 </form>
             </div>
 
         </div>
     </div>
+
 
     <!-- DASHBOARD -->
     <div id="dashboardPage" style="display:none;">
@@ -50,52 +65,90 @@
         <header>
             <h1>SRI SRNM POLYTECHNIC COLLEGE</h1>
             <p>SATTUR - COLLEGE MANAGEMENT SYSTEM</p>
+
             <button onclick="logout()">Logout</button>
         </header>
 
+
+        <!-- NAVIGATION -->
         <nav>
-            <button onclick="showSection('dashboard')">Dashboard</button>
-            <button onclick="showSection('students')">Student Details</button>
-            <button onclick="showSection('marks')">Marks Entry</button>
-            <button onclick="showSection('attendance')">Attendance</button>
-            <button onclick="showSection('rank')">Student Rank</button>
-            <button onclick="showSection('reports')">Reports</button>
+            <button onclick="showSection('dashboard')">
+                Dashboard
+            </button>
+
+            <button onclick="showSection('students')">
+                Student Details
+            </button>
+
+            <button onclick="showSection('marks')">
+                Marks Entry
+            </button>
+
+            <button onclick="showSection('attendance')">
+                Attendance
+            </button>
+
+            <button onclick="showSection('rank')">
+                Student Rank
+            </button>
+
+            <button onclick="showSection('reports')">
+                Reports
+            </button>
         </nav>
 
+
+        <!-- MAIN CONTENT -->
         <main>
+
+            <!-- DASHBOARD -->
             <section id="dashboard" class="content-section">
                 <h2>Dashboard</h2>
                 <div id="dashboardCards"></div>
             </section>
 
+
+            <!-- STUDENT DETAILS -->
             <section id="students" class="content-section" hidden>
                 <h2>Student Details</h2>
                 <div id="studentCards"></div>
             </section>
 
+
+            <!-- MARKS ENTRY -->
             <section id="marks" class="content-section" hidden>
                 <h2>Marks Entry</h2>
                 <div id="marksContent"></div>
             </section>
 
+
+            <!-- ATTENDANCE -->
             <section id="attendance" class="content-section" hidden>
                 <h2>Attendance</h2>
                 <div id="attendanceContent"></div>
             </section>
 
+
+            <!-- RANK LIST -->
             <section id="rank" class="content-section" hidden>
                 <h2>Student Rank List</h2>
                 <div id="rankContent"></div>
             </section>
 
+
+            <!-- REPORTS -->
             <section id="reports" class="content-section" hidden>
                 <h2>Student Reports</h2>
                 <div id="reportContent"></div>
             </section>
+
         </main>
 
     </div>
 
+
+    <!-- JAVASCRIPT -->
     <script src="script.js"></script>
+
 </body>
 </html>
