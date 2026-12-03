@@ -5,8 +5,8 @@
 ========================================== */
 
 // LOGIN DETAILS
-const USERNAME = "admin";
-const PASSWORD = "admin123";
+const USERNAME = "kalpana";
+const PASSWORD = "kalpana@123";
 
 // LOAD STUDENTS
 let students = [];
