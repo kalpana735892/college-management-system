@@ -1,8 +1,8 @@
 
-// ==========================================
-// SRI SRNM POLYTECHNIC COLLEGE
-// COLLEGE MANAGEMENT SYSTEM
-// ==========================================
+/* ==========================================
+   SRI SRNM POLYTECHNIC COLLEGE
+   COLLEGE MANAGEMENT SYSTEM
+========================================== */
 
 // LOGIN DETAILS
 const USERNAME = "kalpana";
@@ -10,47 +10,61 @@ const PASSWORD = "kalpana@123";
 
 // DEFAULT STUDENTS
 const defaultStudents = [
-    { name: "Kalpana S", reg: "25582663", marks: [90,90,90,90,90], attendance: "Present" },
-    { name: "Kalaiselvi G", reg: "25582662", marks: [80,80,80,80,80], attendance: "Present" },
-    { name: "Karthika P", reg: "25582665", marks: [85,85,85,85,85], attendance: "Present" },
-    { name: "Manimeghalai R", reg: "25582666", marks: [80,80,80,80,80], attendance: "Present" },
-    { name: "Viji", reg: "25582669", marks: [0,0,0,0,0], attendance: "Present" }
+    {
+        name: "Kalpana S",
+        reg: "25582663",
+        marks: [90, 90, 90, 90, 90],
+        attendance: "Present"
+    },
+    {
+        name: "Kalaiselvi G",
+        reg: "25582662",
+        marks: [80, 80, 80, 80, 80],
+        attendance: "Present"
+    },
+    {
+        name: "Karthika P",
+        reg: "25582665",
+        marks: [85, 85, 85, 85, 85],
+        attendance: "Present"
+    },
+    {
+        name: "Manimeghalai R",
+        reg: "25582666",
+        marks: [80, 80, 80, 80, 80],
+        attendance: "Present"
+    },
+    {
+        name: "Viji",
+        reg: "25582669",
+        marks: [0, 0, 0, 0, 0],
+        attendance: "Present"
+    }
 ];
 
-// LOAD STUDENTS
+// LOAD SAVED STUDENTS
 let students = [];
 
 try {
-    const saved = JSON.parse(localStorage.getItem("students"));
-    students = Array.isArray(saved) ? saved : [];
+    const savedStudents = JSON.parse(localStorage.getItem("students"));
+
+    if (Array.isArray(savedStudents)) {
+        students = savedStudents;
+    } else {
+        students = [...defaultStudents];
+    }
 } catch (error) {
-    students = [];
+    students = [...defaultStudents];
 }
 
-// NORMALIZE SAVED DATA
-students = students.map(student => ({
-    name: String(student.name || ""),
-    reg: String(student.reg || ""),
-    marks: Array.from({ length: 5 }, (_, i) => {
-        const mark = Number(
-            Array.isArray(student.marks) ? student.marks[i] || 0 : 0
-        );
-        return Number.isFinite(mark)
-            ? Math.max(0, Math.min(100, mark))
-            : 0;
-    }),
-    attendance: student.attendance === "Absent" ? "Absent" : "Present"
-}));
-
 // ADD ONLY MISSING DEFAULT STUDENTS
-defaultStudents.forEach(item => {
-    const exists = students.some(s => s.reg === item.reg);
+defaultStudents.forEach(defaultStudent => {
+    const exists = students.some(
+        student => student.reg === defaultStudent.reg
+    );
 
     if (!exists) {
-        students.push({
-            ...item,
-            marks: [...item.marks]
-        });
+        students.push(defaultStudent);
     }
 });
 
@@ -59,137 +73,92 @@ function saveData() {
     localStorage.setItem("students", JSON.stringify(students));
 }
 
+// INITIAL SAVE
 saveData();
 
-// SAFE HTML
-function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-    })[char]);
+// GET AVERAGE MARK
+function getAverage(student) {
+    if (Array.isArray(student.marks)) {
+        if (student.marks.length === 0) return 0;
+
+        const total = student.marks.reduce(
+            (sum, mark) => sum + Number(mark || 0), 0
+        );
+
+        return total / student.marks.length;
+    }
+
+    return Number(student.marks || 0);
 }
 
-// TOTAL MARKS
-function getTotalMarks(student) {
-    return student.marks.reduce((sum, mark) => sum + Number(mark || 0), 0);
-}
-
-// PERCENTAGE
-function getPercentage(student) {
-    return getTotalMarks(student) / 5;
-}
-
-// RANKING
+// GET RANKED STUDENTS
 function getStudentRanks() {
-    const sorted = [...students].sort(
-        (a, b) => getTotalMarks(b) - getTotalMarks(a)
+    return [...students].sort(
+        (a, b) => getAverage(b) - getAverage(a)
     );
-
-    let lastTotal = null;
-    let rank = 0;
-
-    return sorted.map((student, index) => {
-        const total = getTotalMarks(student);
-
-        if (total !== lastTotal) {
-            rank = index + 1;
-        }
-
-        lastTotal = total;
-
-        return {
-            ...student,
-            total,
-            percentage: getPercentage(student),
-            rank
-        };
-    });
 }
 
-// ==========================================
 // LOGIN
-// ==========================================
-
 function login(event) {
-    if (event) event.preventDefault();
+    event.preventDefault();
 
-    const username = document.getElementById("username");
-    const password = document.getElementById("password");
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
     const message = document.getElementById("loginMessage");
 
-    if (!username || !password) return;
-
-    if (
-        username.value.trim() === USERNAME &&
-        password.value === PASSWORD
-    ) {
+    if (username === USERNAME && password === PASSWORD) {
         document.getElementById("loginPage").style.display = "none";
         document.getElementById("dashboardPage").style.display = "block";
 
-        if (message) message.textContent = "";
+        message.textContent = "";
 
         refreshAll();
         showSection("dashboard");
     } else {
-        if (message) {
-            message.textContent = "Invalid Username or Password!";
-        }
+        message.textContent = "Invalid Username or Password!";
     }
 }
 
 // LOGOUT
 function logout() {
     document.getElementById("dashboardPage").style.display = "none";
-    document.getElementById("loginPage").style.display = "block";
+    document.getElementById("loginPage").style.display = "flex";
 
-    const username = document.getElementById("username");
-    const password = document.getElementById("password");
-    const message = document.getElementById("loginMessage");
-
-    if (username) username.value = "";
-    if (password) password.value = "";
-    if (message) message.textContent = "";
+    document.getElementById("loginForm").reset();
+    document.getElementById("loginMessage").textContent = "";
 }
 
 // SHOW SECTION
-function showSection(sectionId) {
-    const sections = [
-        "dashboard",
-        "students",
-        "marks",
-        "attendance",
-        "rank",
-        "reports"
-    ];
-
-    sections.forEach(id => {
-        const section = document.getElementById(id);
-
-        if (section) {
-            section.hidden = id !== sectionId;
-            section.style.display = id === sectionId ? "block" : "none";
-        }
+function showSection(sectionName) {
+    document.querySelectorAll(".content-section").forEach(section => {
+        section.hidden = true;
     });
+
+    const selectedSection = document.getElementById(sectionName);
+
+    if (selectedSection) {
+        selectedSection.hidden = false;
+    }
+
+    refreshAll();
 }
 
-// ==========================================
 // DASHBOARD
-// ==========================================
-
-function updateDashboard() {
+function displayDashboard() {
     const container = document.getElementById("dashboardCards");
     if (!container) return;
 
     const total = students.length;
-    const present = students.filter(s => s.attendance === "Present").length;
-    const absent = students.filter(s => s.attendance === "Absent").length;
-    const percentage = total ? (present / total) * 100 : 0;
+    const present = students.filter(
+        student => student.attendance === "Present"
+    ).length;
 
-    const ranked = getStudentRanks();
-    const topStudent = ranked.length ? ranked[0].name : "No Students";
+    const absent = total - present;
+    const percentage = total > 0
+        ? ((present / total) * 100).toFixed(1)
+        : 0;
+
+    const topStudent = getStudentRanks()[0];
 
     container.innerHTML = `
         <div class="dashboard-card">
@@ -209,37 +178,34 @@ function updateDashboard() {
 
         <div class="dashboard-card">
             <h3>Attendance Percentage</h3>
-            <h2>${percentage.toFixed(1)}%</h2>
+            <h2>${percentage}%</h2>
         </div>
 
         <div class="dashboard-card">
             <h3>Top Rank Student</h3>
-            <h2>${escapeHTML(topStudent)}</h2>
+            <h2>${topStudent ? topStudent.name : "N/A"}</h2>
         </div>
     `;
 }
 
-// ==========================================
 // STUDENT DETAILS
-// ==========================================
-
 function displayStudents() {
     const container = document.getElementById("studentCards");
     if (!container) return;
 
     container.innerHTML = `
-        <div class="student-search-box">
-            <h2>Find Student</h2>
+        <div class="student-search">
+            <h3>Find Student</h3>
 
             <input
                 type="text"
-                id="searchStudentName"
+                id="findStudentName"
                 placeholder="Enter Student Name"
             >
 
             <input
                 type="text"
-                id="searchStudentReg"
+                id="findStudentReg"
                 placeholder="Enter Register Number"
             >
 
@@ -247,13 +213,13 @@ function displayStudents() {
                 Find Student
             </button>
 
-            <p id="studentSearchMessage"></p>
+            <p id="findMessage"></p>
         </div>
 
-        <br>
+        <hr>
 
-        <div class="add-student-box">
-            <h2>Add New Student</h2>
+        <div class="add-student">
+            <h3>Add New Student</h3>
 
             <input
                 type="text"
@@ -270,50 +236,59 @@ function displayStudents() {
             <button type="button" onclick="addStudent()">
                 Add Student
             </button>
+
+            <p id="addMessage"></p>
         </div>
     `;
 }
 
 // FIND STUDENT
 function findStudent() {
-    const name = document.getElementById("searchStudentName").value.trim().toLowerCase();
-    const reg = document.getElementById("searchStudentReg").value.trim();
-    const message = document.getElementById("studentSearchMessage");
+    const name = document.getElementById("findStudentName")
+        .value.trim().toLowerCase();
 
-    if (!name || !reg) {
-        message.textContent = "Enter student name and register number.";
-        return;
-    }
+    const reg = document.getElementById("findStudentReg")
+        .value.trim();
 
-    const found = students.some(student =>
-        student.name.trim().toLowerCase() === name &&
-        student.reg.trim() === reg
+    const message = document.getElementById("findMessage");
+
+    const student = students.find(item =>
+        item.name.toLowerCase() === name &&
+        item.reg === reg
     );
 
-    message.textContent = found ? "Student found!" : "Student not found!";
+    if (student) {
+        message.textContent = "Student found: " + student.name;
+    } else {
+        message.textContent = "Student not found!";
+    }
 }
 
 // ADD STUDENT
 function addStudent() {
-    const nameInput = document.getElementById("newStudentName");
-    const regInput = document.getElementById("newStudentReg");
+    const name = document.getElementById("newStudentName")
+        .value.trim();
 
-    const name = nameInput.value.trim();
-    const reg = regInput.value.trim();
+    const reg = document.getElementById("newStudentReg")
+        .value.trim();
+
+    const message = document.getElementById("addMessage");
 
     if (!name || !reg) {
-        alert("Please enter student name and register number.");
+        message.textContent = "Please enter Name and Register Number.";
         return;
     }
 
-    if (students.some(s => s.reg === reg)) {
-        alert("Register number already exists!");
+    const exists = students.some(student => student.reg === reg);
+
+    if (exists) {
+        message.textContent = "Register Number already exists!";
         return;
     }
 
     students.push({
-        name,
-        reg,
+        name: name,
+        reg: reg,
         marks: [0, 0, 0, 0, 0],
         attendance: "Present"
     });
@@ -321,188 +296,170 @@ function addStudent() {
     saveData();
     refreshAll();
 
-    alert("Student added successfully!");
+    message = document.getElementById("addMessage");
+    if (message) {
+        message.textContent = "Student added successfully!";
+    }
 }
 
-// DELETE STUDENT
-function deleteStudent(reg) {
-    if (!confirm("Are you sure you want to delete this student?")) return;
-
-    students = students.filter(s => s.reg !== reg);
-
-    saveData();
-    refreshAll();
-}
-
-// ==========================================
 // MARKS ENTRY
-// ==========================================
-
 function displayMarks() {
     const container = document.getElementById("marksContent");
     if (!container) return;
 
-    if (!students.length) {
-        container.innerHTML = "<p>No students available.</p>";
-        return;
-    }
+    container.innerHTML = `
+        <h3>Enter Student Marks</h3>
 
-    container.innerHTML = students.map(student => {
-        const safeReg = encodeURIComponent(student.reg);
+        <label>Choose Student</label>
+        <select id="marksStudent">
+            ${students.map((student, index) => `
+                <option value="${index}">
+                    ${student.name} - ${student.reg}
+                </option>
+            `).join("")}
+        </select>
 
-        return `
-            <div class="student-mark-card">
-                <h3>${escapeHTML(student.name)}</h3>
-                <p>Register Number: ${escapeHTML(student.reg)}</p>
-
-                ${student.marks.map((mark, i) => `
-                    <div>
-                        <label>Subject ${i + 1}</label>
-                        <input
-                            type="number"
-                            min="0"
-                            max="100"
-                            id="mark-${safeReg}-${i}"
-                            value="${mark}"
-                        >
-                    </div>
-                `).join("")}
-
-                <p>Total: ${getTotalMarks(student)} / 500</p>
-                <p>Percentage: ${getPercentage(student).toFixed(1)}%</p>
-
-                <button
-                    type="button"
-                    onclick="saveMarks('${safeReg}')"
+        <div class="marks-inputs">
+            ${[1, 2, 3, 4, 5].map((number, index) => `
+                <input
+                    type="number"
+                    id="mark${index}"
+                    min="0"
+                    max="100"
+                    placeholder="Subject ${number}"
+                    value="0"
                 >
-                    Save Marks
-                </button>
-            </div>
-        `;
-    }).join("");
+            `).join("")}
+        </div>
+
+        <button type="button" onclick="saveMarks()">
+            Save Marks
+        </button>
+
+        <p id="marksMessage"></p>
+    `;
+
+    loadSelectedMarks();
+    document.getElementById("marksStudent").addEventListener(
+        "change",
+        loadSelectedMarks
+    );
+}
+
+// LOAD SELECTED STUDENT MARKS
+function loadSelectedMarks() {
+    const select = document.getElementById("marksStudent");
+    if (!select || students.length === 0) return;
+
+    const student = students[Number(select.value)];
+
+    for (let i = 0; i < 5; i++) {
+        document.getElementById("mark" + i).value =
+            student.marks[i] ?? 0;
+    }
 }
 
 // SAVE MARKS
-function saveMarks(encodedReg) {
-    const reg = decodeURIComponent(encodedReg);
-    const student = students.find(s => s.reg === reg);
-    if (!student) return;
-
+function saveMarks() {
+    const index = Number(document.getElementById("marksStudent").value);
     const marks = [];
 
     for (let i = 0; i < 5; i++) {
-        const input = document.getElementById(`mark-${encodedReg}-${i}`);
-        const value = Number(input.value);
+        const value = Number(document.getElementById("mark" + i).value);
 
-        if (
-            input.value.trim() === "" ||
-            !Number.isFinite(value) ||
-            value < 0 ||
-            value > 100
-        ) {
-            alert("Enter marks between 0 and 100.");
+        if (value < 0 || value > 100 || !Number.isFinite(value)) {
+            document.getElementById("marksMessage").textContent =
+                "Marks must be between 0 and 100.";
             return;
         }
 
         marks.push(value);
     }
 
-    student.marks = marks;
+    students[index].marks = marks;
+
     saveData();
     refreshAll();
 
-    alert("Marks saved successfully!");
+    document.getElementById("marksMessage").textContent =
+        "Marks saved successfully!";
 }
 
-// ==========================================
 // ATTENDANCE
-// ==========================================
-
 function displayAttendance() {
     const container = document.getElementById("attendanceContent");
     if (!container) return;
 
-    if (!students.length) {
-        container.innerHTML = "<p>No students available.</p>";
-        return;
-    }
+    container.innerHTML = `
+        <h3>Student Attendance</h3>
 
-    container.innerHTML = students.map(student => {
-        const safeReg = encodeURIComponent(student.reg);
+        ${students.map((student, index) => `
+            <div class="attendance-row">
+                <span>${student.name} - ${student.reg}</span>
 
-        return `
-            <div class="attendance-card">
-                <h3>${escapeHTML(student.name)}</h3>
-                <p>Register Number: ${escapeHTML(student.reg)}</p>
-
-                <select id="attendance-${safeReg}">
-                    <option value="Present" ${student.attendance === "Present" ? "selected" : ""}>
+                <select id="attendance${index}">
+                    <option value="Present"
+                        ${student.attendance === "Present" ? "selected" : ""}>
                         Present
                     </option>
-                    <option value="Absent" ${student.attendance === "Absent" ? "selected" : ""}>
+
+                    <option value="Absent"
+                        ${student.attendance === "Absent" ? "selected" : ""}>
                         Absent
                     </option>
                 </select>
-
-                <button
-                    type="button"
-                    onclick="saveAttendance('${safeReg}')"
-                >
-                    Save Attendance
-                </button>
             </div>
-        `;
-    }).join("");
+        `).join("")}
+
+        <button type="button" onclick="saveAttendance()">
+            Save Attendance
+        </button>
+
+        <p id="attendanceMessage"></p>
+    `;
 }
 
 // SAVE ATTENDANCE
-function saveAttendance(encodedReg) {
-    const reg = decodeURIComponent(encodedReg);
-    const student = students.find(s => s.reg === reg);
-    if (!student) return;
-
-    student.attendance = document.getElementById(
-        `attendance-${encodedReg}`
-    ).value;
+function saveAttendance() {
+    students.forEach((student, index) => {
+        student.attendance =
+            document.getElementById("attendance" + index).value;
+    });
 
     saveData();
     refreshAll();
 
-    alert("Attendance saved successfully!");
+    document.getElementById("attendanceMessage").textContent =
+        "Attendance saved successfully!";
 }
 
-// ==========================================
 // STUDENT RANK
-// ==========================================
-
 function displayRanks() {
     const container = document.getElementById("rankContent");
     if (!container) return;
 
-    const ranked = getStudentRanks();
+    const rankedStudents = getStudentRanks();
 
     container.innerHTML = `
-        <h2>Student Rank List</h2>
+        <h3>Student Rank List</h3>
 
         <table>
             <thead>
                 <tr>
                     <th>Rank</th>
-                    <th>Student Name</th>
+                    <th>Name</th>
                     <th>Register Number</th>
-                    <th>Total Marks</th>
-                    <th>Percentage</th>
+                    <th>Average Marks</th>
                 </tr>
             </thead>
 
             <tbody>
-                ${ranked.map(student => `
+                ${rankedStudents.map((student, index) => `
                     <tr>
-                        <td>${student.rank}</td>
-                        <td>${escapeHTML(student.name)}</td>
-                        <td>${escapeHTML(student.reg)}</td>
-                        <td>${student.total} / 500</td>
-                        <td>${student.percentage.toFixed(1)}%</td>
+                        <td>${index + 1}</td>
+                        <td>${student.name}</td>
+                        <td>${student.reg}</td>
+                        <td>${getAverage(student).toFixed(1)}</td>
                     </tr>
                 `).join("")}
             </tbody>
@@ -510,41 +467,35 @@ function displayRanks() {
     `;
 }
 
-// ==========================================
 // REPORTS
-// ==========================================
-
 function displayReports() {
     const container = document.getElementById("reportContent");
     if (!container) return;
 
-    const ranked = getStudentRanks();
+    container.innerHTML = `
+        <h3>Individual Student Reports</h3>
 
-    container.innerHTML = ranked.map(student => `
-        <div class="student-report-card">
-            <h3>${escapeHTML(student.name)}</h3>
-            <p>Register Number: ${escapeHTML(student.reg)}</p>
-            <p>Total Marks: ${student.total} / 500</p>
-            <p>Percentage: ${student.percentage.toFixed(1)}%</p>
-            <p>Attendance: ${escapeHTML(student.attendance)}</p>
-            <p>Rank: ${student.rank}</p>
-
-            <button
-                type="button"
-                onclick="deleteStudent('${encodeURIComponent(student.reg)}')"
-            >
-                Delete Student
-            </button>
-        </div>
-    `).join("");
+        ${getStudentRanks().map((student, index) => `
+            <div class="student-report">
+                <h3>${student.name}</h3>
+                <p>Register Number: ${student.reg}</p>
+                <p>Subject 1: ${student.marks[0] ?? 0}</p>
+                <p>Subject 2: ${student.marks[1] ?? 0}</p>
+                <p>Subject 3: ${student.marks[2] ?? 0}</p>
+                <p>Subject 4: ${student.marks[3] ?? 0}</p>
+                <p>Subject 5: ${student.marks[4] ?? 0}</p>
+                <p>Average Marks: ${getAverage(student).toFixed(1)}</p>
+                <p>Percentage: ${getAverage(student).toFixed(1)}%</p>
+                <p>Attendance: ${student.attendance}</p>
+                <p>Rank: ${index + 1}</p>
+            </div>
+        `).join("")}
+    `;
 }
 
-// ==========================================
-// REFRESH ALL
-// ==========================================
-
+// REFRESH ALL SECTIONS
 function refreshAll() {
-    updateDashboard();
+    displayDashboard();
     displayStudents();
     displayMarks();
     displayAttendance();
@@ -552,18 +503,19 @@ function refreshAll() {
     displayReports();
 }
 
-// ==========================================
-// INITIALIZE
-// ==========================================
-
+// INITIALIZE APP
 function initializeApp() {
-    saveData();
+    const loginPage = document.getElementById("loginPage");
+    const dashboardPage = document.getElementById("dashboardPage");
+
+    if (loginPage) loginPage.style.display = "flex";
+    if (dashboardPage) dashboardPage.style.display = "none";
+
     refreshAll();
-    showSection("dashboard");
 }
 
-// PAGE LOAD AND LOGIN FORM CONNECTION
-document.addEventListener("DOMContentLoaded", function() {
+// LOGIN FORM CONNECTION
+document.addEventListener("DOMContentLoaded", function () {
     initializeApp();
 
     const loginForm = document.getElementById("loginForm");
