@@ -13,13 +13,13 @@ const defaultStudents = [
     {
         name: "Kalpana S",
         reg: "25582663",
-        marks: [90, 90, 90, 90, 90],
+        marks: [90, 80, 70, 60, 95],
         attendance: "Present"
     },
     {
         name: "Kalaiselvi G",
         reg: "25582662",
-        marks: [80, 80, 80, 80, 80],
+        marks: [80, 50, 60, 83, 90],
         attendance: "Present"
     },
     {
@@ -37,7 +37,7 @@ const defaultStudents = [
     {
         name: "Viji",
         reg: "25582669",
-        marks: [0, 0, 0, 0, 0],
+        marks: [79, 80, 90, 50, 60],
         attendance: "Present"
     }
 ];
