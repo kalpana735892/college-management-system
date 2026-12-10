@@ -2,10 +2,7 @@
 /* =========================================
    SRI SRNM POLYTECHNIC COLLEGE
    COLLEGE MANAGEMENT SYSTEM
-   COMPLETE STYLE.CSS
 ========================================= */
-
-/* 1. COMMON SETTINGS */
 
 * {
     margin: 0;
@@ -29,13 +26,9 @@ button:hover {
     opacity: 0.9;
 }
 
-input,
-select,
-textarea {
-    font-size: 14px;
-}
-
-/* 2. LOGIN PAGE */
+/* =========================================
+   LOGIN PAGE
+========================================= */
 
 #loginPage {
     min-height: 100vh;
@@ -53,7 +46,7 @@ textarea {
     background: white;
     border-radius: 15px;
     overflow: hidden;
-    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 5px 25px rgba(0,0,0,0.12);
 }
 
 .login-image {
@@ -90,10 +83,6 @@ textarea {
     outline: none;
 }
 
-.login-form input:focus {
-    border-color: #2463ad;
-}
-
 .login-form button {
     width: 100%;
     padding: 13px;
@@ -105,21 +94,18 @@ textarea {
     font-size: 16px;
 }
 
-.login-form button:hover {
-    background: #24569a;
-}
-
 #loginMessage {
     margin-top: 12px;
     color: #d94343;
     text-align: center;
 }
 
-/* 3. DASHBOARD PAGE */
+/* =========================================
+   DASHBOARD
+========================================= */
 
 #dashboardPage {
     min-height: 100vh;
-    width: 100%;
 }
 
 header {
@@ -137,7 +123,7 @@ header p {
     font-size: 14px;
 }
 
-/* 4. NAVIGATION BAR */
+/* NAVIGATION */
 
 nav {
     display: flex;
@@ -146,7 +132,7 @@ nav {
     gap: 8px;
     background: white;
     padding: 12px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
 }
 
 nav button {
@@ -165,7 +151,7 @@ nav button.active {
     color: white;
 }
 
-/* 5. MAIN CONTENT */
+/* MAIN CONTENT */
 
 main {
     padding: 25px;
@@ -186,85 +172,90 @@ main {
     display: none !important;
 }
 
-/* 6. DASHBOARD CARDS */
+/* =========================================
+   DASHBOARD CARDS
+========================================= */
 
 #dashboardCards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
     gap: 20px;
-    width: 100%;
 }
 
-.dashboard-card,
-.card {
+.dashboard-card {
     background: white;
     padding: 23px;
     border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
     border: 1px solid #e5eaf2;
 }
 
-.dashboard-card h3,
-.card h3 {
+.dashboard-card h3 {
     color: #53657c;
     font-size: 15px;
     margin-bottom: 12px;
 }
 
-.dashboard-card h2,
-.card h2 {
+.dashboard-card h2 {
     color: #173b70;
     font-size: 27px;
 }
 
 /* =========================================
-   7. STUDENT DETAILS
-   FIND LEFT - ADD RIGHT
+   STUDENT DETAILS
+   FIND STUDENT LEFT
+   ADD NEW STUDENT RIGHT
 ========================================= */
 
 #studentCards {
-    display: grid !important;
+    display: block;
+    width: 100%;
+}
+
+/* TWO SIDE BY SIDE LAYOUT */
+
+.student-details-layout {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 25px;
-    align-items: start;
     width: 100%;
-    padding: 20px 0;
+    align-items: stretch;
+    margin-top: 15px;
 }
 
-/* Hide old horizontal line */
+/* BOTH STUDENT PANELS */
 
-#studentCards hr {
-    display: none;
-}
-
-/* Find Student and Add Student Cards */
-
-.student-search,
-.add-student {
+.student-panel {
     width: 100%;
-    min-height: 250px;
+    min-height: 260px;
     background: white;
     padding: 28px;
     border-radius: 14px;
     border: 1px solid #e0e7f0;
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 5px 18px rgba(0,0,0,0.08);
 }
 
-/* Card Headings */
+/* PANEL HEADINGS */
 
-.student-search h3,
-.add-student h3 {
+.student-panel h3 {
     color: #173b70;
     font-size: 21px;
-    margin-bottom: 20px;
-    padding-bottom: 12px;
+    margin-bottom: 15px;
+    padding-bottom: 13px;
     border-bottom: 2px solid #e7eef8;
 }
 
-/* Input Fields */
+/* PANEL DESCRIPTION */
 
-.student-search input,
-.add-student input {
+.student-panel p {
+    color: #53657c;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* INPUT FIELDS */
+
+.student-panel input {
     display: block;
     width: 100%;
     padding: 14px;
@@ -276,16 +267,15 @@ main {
     background: #f9fbff;
 }
 
-.student-search input:focus,
-.add-student input:focus {
+.student-panel input:focus {
     border-color: #2874c7;
     background: white;
 }
 
-/* Student Buttons */
+/* PANEL BUTTONS */
 
-.student-search button,
-.add-student button {
+.student-panel button {
+    display: block;
     width: 100%;
     padding: 13px;
     border: none;
@@ -297,46 +287,101 @@ main {
     margin-top: 5px;
 }
 
-.student-search button:hover,
-.add-student button:hover {
+.student-panel button:hover {
     background: #2865a8;
 }
 
-/* Student Messages */
+/* MESSAGES */
 
 #findMessage,
 #addMessage {
     margin-top: 15px;
+    font-size: 14px;
     color: #24569a;
-    font-size: 14px;
 }
 
-/* Student Search Result */
+/* STUDENT RESULT */
 
-#findMessage .student-report {
-    margin-top: 20px;
-    padding: 20px;
-    background: #f5f8fd;
-    border-radius: 8px;
-    border: 1px solid #dce6f2;
-    grid-column: 1 / -1;
+#studentResult {
+    display: block;
+    width: 100%;
+    margin-top: 25px;
 }
 
-#findMessage .student-report h3 {
-    color: #173b70;
-    font-size: 19px;
-    margin-bottom: 15px;
-}
-
-#findMessage .student-report p {
-    padding: 10px;
-    margin-bottom: 7px;
+.student-report {
+    width: 100%;
     background: white;
-    border-radius: 5px;
-    font-size: 14px;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e0e7f0;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
 }
 
-/* 8. GENERAL TABLE DESIGN */
+.student-report h3 {
+    color: #173b70;
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+.student-report h4 {
+    color: #173b70;
+    margin: 20px 0 12px;
+}
+
+/* STUDENT BASIC INFORMATION */
+
+.student-info {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.student-info div {
+    background: #f1f5fb;
+    padding: 16px;
+    border-radius: 8px;
+}
+
+.student-info span,
+.student-summary span {
+    display: block;
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.student-info strong,
+.student-summary strong {
+    color: #173b70;
+    font-size: 16px;
+}
+
+/* STUDENT TABLE */
+
+.student-table {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* STUDENT SUMMARY */
+
+.student-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    margin-top: 22px;
+}
+
+.student-summary div {
+    background: #eef4fc;
+    padding: 17px;
+    border-radius: 8px;
+}
+
+/* =========================================
+   COMMON TABLE DESIGN
+========================================= */
 
 table {
     width: 100%;
@@ -363,7 +408,9 @@ tr:hover td {
     background: #f4f7fc;
 }
 
-/* 9. MARKS ENTRY */
+/* =========================================
+   MARKS ENTRY
+========================================= */
 
 #marksContent {
     display: block;
@@ -371,8 +418,13 @@ tr:hover td {
     background: white;
     padding: 25px;
     border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
     overflow-x: auto;
+}
+
+#marksContent h3 {
+    color: #173b70;
+    margin-bottom: 20px;
 }
 
 #marksContent input,
@@ -381,7 +433,6 @@ tr:hover td {
     margin: 7px;
     border: 1px solid #ccd5e2;
     border-radius: 6px;
-    outline: none;
 }
 
 #marksContent button {
@@ -393,7 +444,13 @@ tr:hover td {
     margin: 7px;
 }
 
-/* 10. ATTENDANCE */
+.marks-inputs {
+    margin: 15px 0;
+}
+
+/* =========================================
+   ATTENDANCE
+========================================= */
 
 #attendanceContent {
     display: block;
@@ -401,14 +458,27 @@ tr:hover td {
     background: white;
     padding: 25px;
     border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
-    overflow-x: auto;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
 }
 
-#attendanceContent input,
-#attendanceContent select {
-    padding: 12px;
-    margin: 7px;
+#attendanceContent h3 {
+    color: #173b70;
+    margin-bottom: 20px;
+}
+
+.attendance-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 14px;
+    margin-bottom: 10px;
+    background: #f5f8fd;
+    border-radius: 7px;
+}
+
+.attendance-row select {
+    padding: 10px;
     border: 1px solid #ccd5e2;
     border-radius: 6px;
 }
@@ -419,10 +489,12 @@ tr:hover td {
     border: none;
     padding: 11px 18px;
     border-radius: 6px;
-    margin: 7px;
+    margin-top: 15px;
 }
 
-/* 11. STUDENT RANK */
+/* =========================================
+   STUDENT RANK
+========================================= */
 
 #rankContent {
     display: block;
@@ -430,19 +502,18 @@ tr:hover td {
     background: white;
     padding: 25px;
     border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
     overflow-x: auto;
 }
 
-#rankContent button {
-    background: #173b70;
-    color: white;
-    border: none;
-    padding: 11px 18px;
-    border-radius: 6px;
+#rankContent h3 {
+    color: #173b70;
+    margin-bottom: 15px;
 }
 
-/* 12. REPORTS */
+/* =========================================
+   REPORTS
+========================================= */
 
 #reportContent {
     display: block;
@@ -450,35 +521,18 @@ tr:hover td {
     background: white;
     padding: 25px;
     border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
     overflow-x: auto;
 }
 
-#reportContent button {
-    background: #173b70;
-    color: white;
-    border: none;
-    padding: 11px 18px;
-    border-radius: 6px;
-    margin: 7px;
+#reportContent h3 {
+    color: #173b70;
+    margin-bottom: 15px;
 }
 
-/* 13. COMMON FORM ELEMENTS */
-
-input:focus,
-select:focus,
-textarea:focus {
-    border-color: #2874c7;
-    outline: none;
-}
-
-input,
-select,
-textarea {
-    max-width: 100%;
-}
-
-/* 14. LOGOUT BUTTON */
+/* =========================================
+   LOGOUT BUTTON
+========================================= */
 
 .logout-btn {
     background: #d94343;
@@ -488,20 +542,17 @@ textarea {
     border-radius: 6px;
 }
 
-.logout-btn:hover {
-    background: #b92f2f;
-}
-
-/* 15. RESPONSIVE DESIGN - TABLET */
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
 
 @media (max-width: 900px) {
 
-    #studentCards {
+    .student-details-layout {
         gap: 18px;
     }
 
-    .student-search,
-    .add-student {
+    .student-panel {
         padding: 22px;
     }
 
@@ -510,7 +561,9 @@ textarea {
     }
 }
 
-/* 16. RESPONSIVE DESIGN - MOBILE */
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
 
 @media (max-width: 768px) {
 
@@ -532,14 +585,13 @@ textarea {
         padding: 30px 22px;
     }
 
-    #studentCards {
+    .student-details-layout {
         grid-template-columns: 1fr;
         gap: 20px;
     }
 
-    .student-search,
-    .add-student {
-        padding: 20px;
+    .student-info {
+        grid-template-columns: 1fr;
     }
 
     header {
@@ -576,7 +628,9 @@ textarea {
     }
 }
 
-/* 17. SMALL MOBILE SCREEN */
+/* =========================================
+   SMALL MOBILE
+========================================= */
 
 @media (max-width: 420px) {
 
@@ -588,17 +642,20 @@ textarea {
         padding: 25px 18px;
     }
 
-    .student-search,
-    .add-student {
-        padding: 16px;
+    .student-panel {
+        padding: 18px;
     }
 
-    .student-search h3,
-    .add-student h3 {
+    .student-panel h3 {
         font-size: 18px;
     }
 
     .content-section h2 {
         font-size: 21px;
+    }
+
+    .attendance-row {
+        flex-direction: column;
+        align-items: flex-start;
     }
 }
