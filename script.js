@@ -5,8 +5,8 @@
 ========================================== */
 
 // LOGIN DETAILS
-const USERNAME = "kalpana";
-const PASSWORD = "kalpana@123";
+const USERNAME = "Admin";
+const PASSWORD = "admin123";
 
 
 // ==========================================
