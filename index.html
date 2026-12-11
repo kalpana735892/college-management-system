@@ -4,339 +4,242 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SRI SRNM Polytechnic College</title>
+    <title>SRI SRNM - College Management System</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<!-- ================= HOME PAGE ================= -->
-
-<div id="homePage">
-
-    <header class="home-header">
-        <div class="home-logo">
-            <h2>SRI SRNM</h2>
-            <p>POLYTECHNIC COLLEGE, SATTUR</p>
-        </div>
-
-        <nav class="home-nav">
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#features">Features</a>
-            <a href="#courses">Courses</a>
-            <a href="#contact">Contact</a>
-            <button type="button" onclick="showLogin()">Login</button>
-        </nav>
-    </header>
-
-    <section class="hero-section" id="home">
-        <div class="hero-content">
-            <h1>Learn Better. Grow Smarter.</h1>
-
-            <p>
-                Welcome to SRI SRNM Polytechnic College.
-                Manage your academic activities and track
-                your student performance in one place.
-            </p>
-
-            <button type="button" onclick="showLogin()">
-                Get Started
-            </button>
-        </div>
-
-        <div class="hero-image">
-            <div class="hero-icon">🎓</div>
-        </div>
-    </section>
-
-    <section class="home-about" id="about">
-        <h2>About Our College</h2>
-
-        <p>
-            SRI SRNM Polytechnic College, Sattur provides
-            quality technical education and supports students
-            in developing their knowledge and skills.
-        </p>
-    </section>
-
-    <section class="home-features" id="features">
-        <h2>Our Features</h2>
-
-        <div class="feature-grid">
-
-            <div class="feature-card">
-                <h3>📚 Online Learning</h3>
-                <p>Access academic learning information easily.</p>
-            </div>
-
-            <div class="feature-card">
-                <h3>👨‍🎓 Student Management</h3>
-                <p>Manage student details and academic records.</p>
-            </div>
-
-            <div class="feature-card">
-                <h3>📊 Progress Tracking</h3>
-                <p>View marks, attendance and student performance.</p>
-            </div>
-
-        </div>
-    </section>
-
-    <section class="home-courses" id="courses">
-        <h2>Our Courses</h2>
-
-        <div class="course-grid">
-
-            <div class="course-card">
-                <h3>Computer Engineering</h3>
-                <p>Learn computer technologies and programming.</p>
-            </div>
-
-            <div class="course-card">
-                <h3>Web Technology</h3>
-                <p>Learn website design and development.</p>
-            </div>
-
-            <div class="course-card">
-                <h3>Artificial Intelligence</h3>
-                <p>Explore modern AI technologies.</p>
-            </div>
-
-        </div>
-    </section>
-
-    <section class="home-contact" id="contact">
-        <h2>Contact Us</h2>
-        <p>SRI SRNM Polytechnic College</p>
-        <p>Sattur, Tamil Nadu</p>
-    </section>
-
-    <footer class="home-footer">
-        <p>© 2026 SRI SRNM Polytechnic College. All Rights Reserved.</p>
-    </footer>
-
-</div>
-
-
-<!-- ================= LOGIN PAGE ================= -->
-
-<div id="loginPage" style="display:none;">
-
+<!-- LOGIN PAGE -->
+<div id="loginPage">
     <div class="login-container">
 
-        <div class="login-box">
-
-            <h2>SRI SRNM</h2>
-            <p>POLYTECHNIC COLLEGE, SATTUR</p>
-
-            <h3>Administrator Login</h3>
-
-            <form id="loginForm" onsubmit="login(event)">
-
-                <label for="username">Username</label>
-
-                <input
-                    type="text"
-                    id="username"
-                    placeholder="Enter Username"
-                    required
-                >
-
-                <label for="password">Password</label>
-
-                <div class="password-field">
-                    <input
-                        type="password"
-                        id="password"
-                        placeholder="Enter Password"
-                        required
-                    >
-
-                    <button
-                        type="button"
-                        onclick="togglePassword()"
-                        class="password-toggle"
-                    >Show</button>
-                </div>
-
-                <p id="loginMessage"></p>
-
-                <button type="submit" class="login-button">
-                    Login
-                </button>
-
-            </form>
-
-            <button
-                type="button"
-                class="back-home-button"
-                onclick="showHome()"
-            >
-                Back to Home
-            </button>
-
+        <div class="login-image">
+            <img src="Sri SRNM Student Performance Tracker.png"
+                 alt="Sri SRNM Polytechnic College">
         </div>
 
-    </div>
+        <form class="login-form" onsubmit="login(event)">
+            <h2>Administrator Login</h2>
 
+            <input type="text"
+                   id="username"
+                   placeholder="Enter Username"
+                   required>
+
+            <input type="password"
+                   id="password"
+                   placeholder="Enter Password"
+                   required>
+
+            <button type="submit">Login</button>
+
+            <p id="loginMessage"></p>
+        </form>
+
+    </div>
 </div>
 
 
-<!-- ================= DASHBOARD PAGE ================= -->
-
+<!-- DASHBOARD -->
 <div id="dashboardPage" style="display:none;">
 
-    <!-- TOP HEADER -->
-
-    <header class="topbar">
-
-        <div>
-            <h2>SRI SRNM POLYTECHNIC COLLEGE</h2>
-            <p>SATTUR</p>
-        </div>
-
-        <button type="button" onclick="logout()">
-            Logout
-        </button>
-
+    <header>
+        <h1>SRI SRNM POLYTECHNIC COLLEGE</h1>
+        <p>Student Academic Management Portal</p>
     </header>
 
+    <!-- STUDENT MENU -->
+    <nav>
+        <button onclick="showSection('dashboard')">Dashboard</button>
+        <button onclick="showSection('students')">Student Details</button>
+        <button onclick="showSection('marks')">Marks Entry</button>
+        <button onclick="showSection('attendance')">Attendance</button>
+        <button onclick="showSection('rank')">Student Rank</button>
+        <button onclick="showSection('reports')">Reports</button>
+        <button onclick="logout()">Logout</button>
+    </nav>
 
-    <!-- SIDEBAR -->
-
-    <aside class="sidebar">
-
-        <h3>MAIN MENU</h3>
-
-        <button
-            type="button"
-            class="menu-btn active"
-            onclick="showSection('dashboard')"
-        >
-            🏠 Dashboard
-        </button>
-
-        <button
-            type="button"
-            class="menu-btn"
-            onclick="showSection('students')"
-        >
-            👥 Student Details
-        </button>
-
-        <button
-            type="button"
-            class="menu-btn"
-            onclick="showSection('marks')"
-        >
-            📚 Marks Entry
-        </button>
-
-        <button
-            type="button"
-            class="menu-btn"
-            onclick="showSection('attendance')"
-        >
-            📅 Attendance
-        </button>
-
-        <button
-            type="button"
-            class="menu-btn"
-            onclick="showSection('rank')"
-        >
-            🏆 Student Rank
-        </button>
-
-        <button
-            type="button"
-            class="menu-btn"
-            onclick="showSection('reports')"
-        >
-            📊 Reports
-        </button>
-
-    </aside>
-
-
-    <!-- MAIN CONTENT -->
 
     <main class="main-content">
 
         <!-- DASHBOARD -->
-
         <section id="dashboard" class="content-section">
+            <h2>Student Dashboard</h2>
 
-            <h2>Welcome, Admin!</h2>
+            <div class="dashboard-cards">
+                <div class="card">
+                    <h3>Total Students</h3>
+                    <h2 id="totalStudents">0</h2>
+                </div>
 
-            <p>Here is your college performance overview.</p>
+                <div class="card">
+                    <h3>Present Students</h3>
+                    <h2 id="presentStudents">0</h2>
+                </div>
 
-            <div id="dashboardCards"></div>
-
+                <div class="card">
+                    <h3>Absent Students</h3>
+                    <h2 id="absentStudents">0</h2>
+                </div>
+            </div>
         </section>
 
 
         <!-- STUDENT DETAILS -->
-
-        <section id="students" class="content-section" hidden>
+        <section id="students" class="content-section" style="display:none;">
 
             <h2>Student Details</h2>
 
-            <div id="studentCards"></div>
+            <div class="student-container">
+
+                <!-- FIND STUDENT -->
+                <div class="student-box">
+                    <h3>Find Student</h3>
+
+                    <input type="text"
+                           id="searchName"
+                           placeholder="Student Name">
+
+                    <input type="text"
+                           id="searchReg"
+                           placeholder="Register Number">
+
+                    <button onclick="searchStudent()">Find Student</button>
+
+                    <div id="studentResult"></div>
+                </div>
+
+
+                <!-- ADD STUDENT -->
+                <div class="student-box">
+                    <h3>Add New Student</h3>
+
+                    <input type="text"
+                           id="name"
+                           placeholder="Student Name">
+
+                    <input type="text"
+                           id="reg"
+                           placeholder="Register Number">
+
+                    <input type="text"
+                           id="department"
+                           placeholder="Department">
+
+                    <button onclick="addStudent()">Add Student</button>
+                </div>
+
+            </div>
+
+            <h3>Student List</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Register Number</th>
+                        <th>Department</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentTable"></tbody>
+            </table>
 
         </section>
 
 
         <!-- MARKS ENTRY -->
-
-        <section id="marks" class="content-section" hidden>
+        <section id="marks" class="content-section" style="display:none;">
 
             <h2>Marks Entry</h2>
 
-            <div id="marksContent"></div>
+            <input type="text" id="marksReg"
+                   placeholder="Register Number">
+
+            <input type="number" id="mark1"
+                   placeholder="Subject 1 Marks">
+
+            <input type="number" id="mark2"
+                   placeholder="Subject 2 Marks">
+
+            <input type="number" id="mark3"
+                   placeholder="Subject 3 Marks">
+
+            <input type="number" id="mark4"
+                   placeholder="Subject 4 Marks">
+
+            <input type="number" id="mark5"
+                   placeholder="Subject 5 Marks">
+
+            <button onclick="saveMarks()">Save Marks</button>
+
+            <div id="marksResult"></div>
 
         </section>
 
 
         <!-- ATTENDANCE -->
-
-        <section id="attendance" class="content-section" hidden>
+        <section id="attendance" class="content-section" style="display:none;">
 
             <h2>Student Attendance</h2>
 
-            <div id="attendanceContent"></div>
+            <input type="text" id="attendanceReg"
+                   placeholder="Register Number">
+
+            <select id="attendanceStatus">
+                <option value="Present">Present</option>
+                <option value="Absent">Absent</option>
+            </select>
+
+            <button onclick="saveAttendance()">Save Attendance</button>
+
+            <div id="attendanceResult"></div>
 
         </section>
 
 
         <!-- STUDENT RANK -->
-
-        <section id="rank" class="content-section" hidden>
+        <section id="rank" class="content-section" style="display:none;">
 
             <h2>Student Rank</h2>
 
-            <div id="rankContent"></div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Student Name</th>
+                        <th>Register Number</th>
+                        <th>Total Marks</th>
+                        <th>Percentage</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+
+                <tbody id="rankTable"></tbody>
+            </table>
 
         </section>
 
 
         <!-- REPORTS -->
-
-        <section id="reports" class="content-section" hidden>
+        <section id="reports" class="content-section" style="display:none;">
 
             <h2>Student Reports</h2>
 
-            <div id="reportContent"></div>
+            <input type="text"
+                   id="reportReg"
+                   placeholder="Enter Register Number">
+
+            <button onclick="generateReport()">View Report</button>
+
+            <div id="reportResult"></div>
 
         </section>
 
     </main>
 
 </div>
-
-
-<!-- JAVASCRIPT -->
 
 <script src="script.js"></script>
 
