@@ -4,303 +4,178 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SRI SRNM POLYTECHNIC COLLEGE - COLLEGE MANAGEMENT SYSTEM</title>
+
+    <title>SRI SRNM Polytechnic College - College Management System</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- LOGIN PAGE - EXISTING DESIGN -->
+    <!-- LOGIN PAGE -->
     <div id="loginPage" class="login-page">
 
         <div class="login-container">
 
             <div class="login-image">
-    <img src="./college.image.webp" alt="SRI SRNM Polytechnic College">
-</div>
+                <img
+                    src="./college.image.webp"
+                    alt="SRI SRNM Polytechnic College">
+            </div>
 
             <div class="login-box">
+
                 <h1>SRI SRNM</h1>
                 <h2>POLYTECHNIC COLLEGE</h2>
                 <p>SATTUR</p>
 
                 <h3>Admin Login</h3>
 
-                <form id="loginForm" onsubmit="login(event)">
+                <form id="loginForm">
+
                     <input
                         type="text"
                         id="username"
                         placeholder="Enter Username"
-                        required>
+                        required
+                    >
 
                     <input
                         type="password"
                         id="password"
                         placeholder="Enter Password"
-                        required>
+                        required
+                    >
 
                     <button type="submit">Login</button>
+
                     <p id="loginMessage"></p>
+
                 </form>
+
             </div>
 
         </div>
+
     </div>
 
 
     <!-- DASHBOARD PAGE -->
-    <div id="dashboardPage" class="dashboard-page" style="display:none;">
+    <div id="dashboardPage" style="display:none;">
 
-        <!-- TOP NAVIGATION -->
-        <header class="topbar">
+        <!-- HEADER -->
+        <header>
 
-            <div class="topbar-left">
+            <div>
                 <h2>SRI SRNM POLYTECHNIC COLLEGE</h2>
-                <span>COLLEGE MANAGEMENT SYSTEM</span>
+                <p>SATTUR - COLLEGE MANAGEMENT SYSTEM</p>
             </div>
 
-            <div class="topbar-right">
-                <span>Administrator</span>
-                <button onclick="logout()">Logout</button>
-            </div>
+            <button type="button" onclick="logout()">
+                Logout
+            </button>
 
         </header>
 
 
-        <div class="dashboard-layout">
+        <!-- NAVIGATION -->
+        <nav>
 
-            <!-- LEFT SIDEBAR -->
-            <aside class="sidebar">
+            <button type="button" onclick="showSection('dashboard')">
+                Dashboard
+            </button>
 
-                <h3>MAIN MENU</h3>
+            <button type="button" onclick="showSection('students')">
+                Student Details
+            </button>
 
-                <button class="menu-btn active"
-                    onclick="showSection('dashboard')">
-                    🏠 Home
-                </button>
+            <button type="button" onclick="showSection('marks')">
+                Marks Entry
+            </button>
 
-                <button class="menu-btn"
-                    onclick="showSection('students')">
-                    👥 Users
-                </button>
+            <button type="button" onclick="showSection('attendance')">
+                Attendance
+            </button>
 
-                <button class="menu-btn"
-                    onclick="showSection('marks')">
-                    📚 Courses
-                </button>
+            <button type="button" onclick="showSection('rank')">
+                Student Rank
+            </button>
 
-                <button class="menu-btn"
-                    onclick="showSection('attendance')">
-                    📅 Attendance
-                </button>
+            <button type="button" onclick="showSection('reports')">
+                Reports
+            </button>
 
-                <button class="menu-btn"
-                    onclick="showSection('rank')">
-                    🏆 Student Rank
-                </button>
+        </nav>
 
-                <button class="menu-btn"
-                    onclick="showSection('reports')">
-                    📊 Reports
-                </button>
 
-                <div class="sidebar-bottom">
-                    <p>SRI SRNM POLYTECHNIC COLLEGE</p>
-                    <small>Sattur</small>
-                </div>
+        <!-- MAIN CONTENT -->
+        <main>
 
-            </aside>
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="content-section">
 
+                <h2>Dashboard</h2>
 
-            <!-- MAIN CONTENT -->
-            <main class="main-content">
+                <div id="dashboardCards"></div>
 
-                <!-- DASHBOARD -->
-                <section id="dashboard" class="content-section">
+            </section>
 
-                    <div class="welcome-section">
-                        <div>
-                            <h2>Welcome, Admin!</h2>
-                            <p>College Management System Dashboard</p>
-                        </div>
-                    </div>
 
+            <!-- STUDENT DETAILS -->
+            <section id="students" class="content-section" hidden>
 
-                    <!-- TOP CARDS -->
-                    <div id="dashboardCards" class="dashboard-cards">
-                    </div>
+                <h2>Student Details</h2>
 
+                <div id="studentCards"></div>
 
-                    <!-- CHART AND OVERVIEW -->
-                    <div class="dashboard-grid">
+            </section>
 
-                        <div class="dashboard-panel">
 
-                            <h3>Users Overview</h3>
+            <!-- MARKS ENTRY -->
+            <section id="marks" class="content-section" hidden>
 
-                            <div class="users-chart">
+                <h2>Marks Entry</h2>
 
-                                <div class="donut-chart">
-                                    <div class="donut-inner">
-                                        <h2 id="totalUserCount">0</h2>
-                                        <span>Students</span>
-                                    </div>
-                                </div>
+                <div id="marksContent"></div>
 
-                            </div>
+            </section>
 
-                            <div class="chart-legend">
-                                <span>🔵 Present</span>
-                                <span>🔷 Absent</span>
-                            </div>
 
-                        </div>
+            <!-- ATTENDANCE -->
+            <section id="attendance" class="content-section" hidden>
 
+                <h2>Attendance</h2>
 
-                        <div class="dashboard-panel">
+                <div id="attendanceContent"></div>
 
-                            <h3>Overview</h3>
+            </section>
 
-                            <div class="overview-list">
 
-                                <div class="overview-item">
-                                    <span>👥 Total Students</span>
-                                    <strong id="overviewStudents">0</strong>
-                                </div>
+            <!-- STUDENT RANK -->
+            <section id="rank" class="content-section" hidden>
 
-                                <div class="overview-item">
-                                    <span>📅 Present Students</span>
-                                    <strong id="overviewPresent">0</strong>
-                                </div>
+                <h2>Student Rank</h2>
 
-                                <div class="overview-item">
-                                    <span>❌ Absent Students</span>
-                                    <strong id="overviewAbsent">0</strong>
-                                </div>
+                <div id="rankContent"></div>
 
-                                <div class="overview-item">
-                                    <span>📊 Attendance</span>
-                                    <strong id="overviewAttendance">0%</strong>
-                                </div>
+            </section>
 
-                                <div class="overview-item">
-                                    <span>🏆 Top Rank Student</span>
-                                    <strong id="overviewTopStudent">-</strong>
-                                </div>
 
-                            </div>
+            <!-- REPORTS -->
+            <section id="reports" class="content-section" hidden>
 
-                        </div>
+                <h2>Student Reports</h2>
 
+                <div id="reportContent"></div>
 
-                        <!-- QUICK ACTIONS -->
-                        <div class="dashboard-panel">
+            </section>
 
-                            <h3>Quick Actions</h3>
-
-                            <div class="quick-actions">
-
-                                <button onclick="showSection('students')">
-                                    👤 Add / Find Student
-                                </button>
-
-                                <button onclick="showSection('marks')">
-                                    📝 Marks Entry
-                                </button>
-
-                                <button onclick="showSection('attendance')">
-                                    📅 Attendance
-                                </button>
-
-                                <button onclick="showSection('rank')">
-                                    🏆 Student Rank
-                                </button>
-
-                                <button onclick="showSection('reports')">
-                                    📊 Student Reports
-                                </button>
-
-                            </div>
-
-                        </div>
-
-
-                        <!-- PROGRESS STATUS -->
-                        <div class="dashboard-panel">
-
-                            <h3>Students Performance Status</h3>
-
-                            <div class="progress-area">
-                                <div class="progress-circle">
-                                    <div>
-                                        <h2 id="progressPercentage">0%</h2>
-                                        <span>Attendance</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <p class="progress-note">
-                                Overall student attendance percentage
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                </section>
-
-
-                <!-- STUDENT DETAILS -->
-                <section id="students" class="content-section" hidden>
-
-                    <h2>Student Details</h2>
-                    <div id="studentCards"></div>
-
-                </section>
-
-
-                <!-- MARKS ENTRY -->
-                <section id="marks" class="content-section" hidden>
-
-                    <h2>Marks Entry</h2>
-                    <div id="marksContent"></div>
-
-                </section>
-
-
-                <!-- ATTENDANCE -->
-                <section id="attendance" class="content-section" hidden>
-
-                    <h2>Attendance</h2>
-                    <div id="attendanceContent"></div>
-
-                </section>
-
-
-                <!-- STUDENT RANK -->
-                <section id="rank" class="content-section" hidden>
-
-                    <h2>Student Rank</h2>
-                    <div id="rankContent"></div>
-
-                </section>
-
-
-                <!-- REPORTS -->
-                <section id="reports" class="content-section" hidden>
-
-                    <h2>Student Reports</h2>
-                    <div id="reportContent"></div>
-
-                </section>
-
-            </main>
-
-        </div>
+        </main>
 
     </div>
 
 
+    <!-- JAVASCRIPT -->
     <script src="script.js"></script>
 
 </body>
