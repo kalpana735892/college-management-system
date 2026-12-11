@@ -9,6 +9,20 @@ const USERNAME = "kalpana";
 const PASSWORD = "kalpana123";
 
 // ==========================================
+// PASSWORD EYE ICON
+// ==========================================
+
+function togglePassword() {
+    const password = document.getElementById("password");
+
+    if (password.type === "password") {
+        password.type = "text";
+    } else {
+        password.type = "password";
+    }
+}
+
+// ==========================================
 // DEFAULT STUDENTS
 // ==========================================
 
@@ -52,6 +66,7 @@ let students = [];
 try {
     const savedStudents = localStorage.getItem("srnmStudents");
     students = savedStudents ? JSON.parse(savedStudents) : defaultStudents;
+
     if (!Array.isArray(students)) {
         students = defaultStudents;
     }
@@ -98,6 +113,8 @@ function logout() {
     document.getElementById("loginPage").style.display = "flex";
 
     document.getElementById("username").value = "";
+    document.getElementById("password").value = " ";
+
     document.getElementById("password").value = "";
 }
 
@@ -235,6 +252,7 @@ function displayStudentTable() {
         const deleteButton = document.createElement("button");
 
         deleteButton.textContent = "Delete";
+
         deleteButton.addEventListener("click", function() {
             deleteStudent(student.reg);
         });
