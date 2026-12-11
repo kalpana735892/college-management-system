@@ -1,4 +1,9 @@
 
+/* ==========================================
+   SRI SRNM POLYTECHNIC COLLEGE
+   COLLEGE MANAGEMENT SYSTEM
+========================================== */
+
 * {
     margin: 0;
     padding: 0;
@@ -6,14 +11,384 @@
     font-family: Arial, sans-serif;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     background: #f1f5fb;
     color: #263238;
 }
 
-/* HEADER */
+button {
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   HOME PAGE HEADER
+========================================== */
+
+.home-header {
+    width: 100%;
+    min-height: 80px;
+    padding: 15px 6%;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.home-logo h2 {
+    color: #174a8b;
+    font-size: 25px;
+}
+
+.home-logo p {
+    color: #555;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-top: 4px;
+}
+
+.home-nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.home-nav a {
+    color: #263238;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.home-nav a:hover {
+    color: #174a8b;
+}
+
+.home-nav button {
+    padding: 11px 25px;
+    background: #174a8b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.home-nav button:hover {
+    background: #2863a8;
+}
+
+
+/* ==========================================
+   HOME HERO SECTION
+========================================== */
+
+.hero-section {
+    min-height: 440px;
+    padding: 65px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background: linear-gradient(120deg, #eaf2ff, #f7faff);
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero-content h1 {
+    color: #174a8b;
+    font-size: 45px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    color: #596575;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.hero-content button {
+    padding: 13px 30px;
+    background: #174a8b;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.hero-content button:hover {
+    background: #2863a8;
+}
+
+.hero-image {
+    width: 300px;
+    height: 270px;
+    background: white;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.hero-icon {
+    font-size: 115px;
+}
+
+
+/* ==========================================
+   HOME ABOUT
+========================================== */
+
+.home-about {
+    padding: 65px 10%;
+    text-align: center;
+    background: white;
+}
+
+.home-about h2,
+.home-features h2,
+.home-courses h2,
+.home-contact h2 {
+    color: #174a8b;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.home-about p {
+    max-width: 800px;
+    margin: auto;
+    color: #626d7a;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+
+/* ==========================================
+   HOME FEATURES
+========================================== */
+
+.home-features {
+    padding: 65px 8%;
+    text-align: center;
+    background: #f1f5fb;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.feature-card {
+    background: white;
+    padding: 30px 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.feature-card h3 {
+    color: #174a8b;
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    color: #687482;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   HOME COURSES
+========================================== */
+
+.home-courses {
+    padding: 65px 8%;
+    text-align: center;
+    background: white;
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.course-card {
+    padding: 30px 20px;
+    border: 1px solid #e0e7f0;
+    border-radius: 10px;
+    background: #f9fbff;
+}
+
+.course-card h3 {
+    color: #174a8b;
+    margin-bottom: 12px;
+}
+
+.course-card p {
+    color: #687482;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   HOME CONTACT AND FOOTER
+========================================== */
+
+.home-contact {
+    padding: 55px 20px;
+    text-align: center;
+    background: #edf3fc;
+}
+
+.home-contact p {
+    margin: 10px 0;
+    color: #596575;
+}
+
+.home-footer {
+    padding: 20px;
+    text-align: center;
+    background: #174a8b;
+    color: white;
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   LOGIN PAGE
+========================================== */
+
+#loginPage {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background: linear-gradient(135deg, #e8f0ff, #f7faff);
+}
+
+.login-container {
+    width: 100%;
+    max-width: 430px;
+}
+
+.login-box {
+    background: white;
+    padding: 38px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.10);
+}
+
+.login-box h2 {
+    text-align: center;
+    color: #174a8b;
+    font-size: 27px;
+}
+
+.login-box > p {
+    text-align: center;
+    color: #687482;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-top: 6px;
+}
+
+.login-box h3 {
+    text-align: center;
+    margin: 30px 0 25px;
+    color: #263238;
+}
+
+.login-box label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 18px;
+    border: 1px solid #ccd5df;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+.login-box input:focus {
+    border-color: #174a8b;
+}
+
+.password-field {
+    position: relative;
+}
+
+.password-field input {
+    padding-right: 65px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 10px;
+    top: 9px;
+    border: none;
+    background: transparent;
+    color: #174a8b;
+    font-size: 13px;
+}
+
+.login-button {
+    width: 100%;
+    padding: 13px;
+    background: #174a8b;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.login-button:hover {
+    background: #2863a8;
+}
+
+#loginMessage {
+    color: #d62828;
+    font-size: 13px;
+    margin: 0 0 12px;
+    text-align: center;
+}
+
+.back-home-button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 11px;
+    background: #edf3fc;
+    color: #174a8b;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   DASHBOARD TOP HEADER
+========================================== */
+
 .topbar {
-    height: 75px;
+    min-height: 75px;
     background: white;
     display: flex;
     justify-content: space-between;
@@ -39,10 +414,17 @@ body {
     color: white;
     border: none;
     border-radius: 5px;
-    cursor: pointer;
 }
 
-/* SIDEBAR */
+.topbar button:hover {
+    background: #2863a8;
+}
+
+
+/* ==========================================
+   DASHBOARD SIDEBAR
+========================================== */
+
 .sidebar {
     position: fixed;
     top: 75px;
@@ -51,11 +433,13 @@ body {
     height: calc(100vh - 75px);
     background: #174a8b;
     padding: 20px 12px;
+    overflow-y: auto;
 }
 
 .sidebar h3 {
     color: white;
     margin-bottom: 20px;
+    padding-left: 8px;
 }
 
 .sidebar button {
@@ -69,14 +453,18 @@ body {
     text-align: left;
     font-size: 15px;
     border-radius: 5px;
-    cursor: pointer;
 }
 
-.sidebar button:hover {
+.sidebar button:hover,
+.sidebar button.active {
     background: #2863a8;
 }
 
-/* MAIN CONTENT */
+
+/* ==========================================
+   DASHBOARD MAIN CONTENT
+========================================== */
+
 .main-content {
     margin-left: 230px;
     padding: 30px;
@@ -86,7 +474,7 @@ body {
     display: none;
 }
 
-.content-section:first-child {
+.content-section:not([hidden]) {
     display: block;
 }
 
@@ -95,17 +483,57 @@ body {
     color: #174a8b;
 }
 
-/* STUDENT DETAILS - TWO SIDE BY SIDE */
-.student-container {
+.content-section > p {
+    color: #687482;
+    margin-bottom: 20px;
+}
+
+
+/* ==========================================
+   DASHBOARD STAT CARDS
+========================================== */
+
+#dashboardCards {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    border-left: 4px solid #174a8b;
+}
+
+.stat-card h3 {
+    color: #687482;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.stat-card h2 {
+    color: #174a8b;
+    font-size: 27px;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   STUDENT DETAILS - TWO SIDE BY SIDE
+========================================== */
+
+.student-details-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 25px;
     align-items: start;
     margin-top: 25px;
 }
 
-/* FIND AND ADD BOX */
-.student-box {
+.student-panel {
     background: white;
     padding: 25px;
     border-radius: 10px;
@@ -113,19 +541,20 @@ body {
     min-height: 260px;
 }
 
-.student-box h3 {
+.student-panel h3 {
     font-size: 19px;
     color: #174a8b;
     margin-bottom: 12px;
 }
 
-.student-box p {
-    color: #666;
+.student-panel p {
+    color: #687482;
     font-size: 14px;
     margin-bottom: 18px;
 }
 
-.student-box input {
+.student-panel input {
+    display: block;
     width: 100%;
     padding: 12px;
     margin-bottom: 15px;
@@ -135,11 +564,11 @@ body {
     outline: none;
 }
 
-.student-box input:focus {
+.student-panel input:focus {
     border-color: #174a8b;
 }
 
-.student-box button {
+.student-panel button {
     width: 100%;
     padding: 12px;
     background: #174a8b;
@@ -147,30 +576,162 @@ body {
     border: none;
     border-radius: 6px;
     font-size: 15px;
-    cursor: pointer;
 }
 
-.student-box button:hover {
+.student-panel button:hover {
     background: #2863a8;
 }
 
-/* RESPONSIVE */
-@media (max-width: 800px) {
-    .student-container {
+.student-panel #findMessage,
+.student-panel #addMessage {
+    margin-top: 12px;
+    margin-bottom: 0;
+    font-weight: bold;
+}
+
+
+/* ==========================================
+   STUDENT RESULT
+========================================== */
+
+.student-result {
+    margin-top: 25px;
+    width: 100%;
+    overflow-x: auto;
+}
+
+.student-result table,
+#rankContent table,
+#reportContent table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-top: 15px;
+}
+
+.student-result th,
+.student-result td,
+#rankContent th,
+#rankContent td,
+#reportContent th,
+#reportContent td {
+    padding: 13px;
+    border: 1px solid #e0e6ee;
+    text-align: left;
+}
+
+.student-result th,
+#rankContent th,
+#reportContent th {
+    background: #174a8b;
+    color: white;
+}
+
+.student-result td,
+#rankContent td,
+#reportContent td {
+    color: #364453;
+}
+
+
+/* ==========================================
+   MARKS AND ATTENDANCE
+========================================== */
+
+#marksContent,
+#attendanceContent,
+#rankContent,
+#reportContent {
+    background: white;
+    padding: 22px;
+    margin-top: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    overflow-x: auto;
+}
+
+#marksContent input,
+#marksContent select,
+#attendanceContent input,
+#attendanceContent select {
+    padding: 10px;
+    margin: 8px 5px 12px 0;
+    border: 1px solid #ccd5df;
+    border-radius: 5px;
+}
+
+#marksContent button,
+#attendanceContent button {
+    padding: 11px 20px;
+    background: #174a8b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 900px) {
+
+    .home-header {
+        flex-direction: column;
+    }
+
+    .home-nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .hero-content h1 {
+        font-size: 35px;
+    }
+
+    .feature-grid,
+    .course-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .student-details-layout {
         grid-template-columns: 1fr;
     }
 
-    .sidebar {
-        width: 180px;
-    }
-
-    .main-content {
-        margin-left: 180px;
-        padding: 15px;
-    }
 }
 
-@media (max-width: 550px) {
+@media (max-width: 650px) {
+
+    .hero-section {
+        flex-direction: column;
+        text-align: center;
+        padding: 45px 20px;
+    }
+
+    .hero-content h1 {
+        font-size: 30px;
+    }
+
+    .hero-image {
+        width: 220px;
+        height: 190px;
+    }
+
+    .hero-icon {
+        font-size: 85px;
+    }
+
+    .feature-grid,
+    .course-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
     .sidebar {
         position: relative;
         top: 0;
@@ -180,11 +741,27 @@ body {
 
     .main-content {
         margin-left: 0;
+        padding: 18px;
     }
 
-    .topbar {
-        height: auto;
-        gap: 10px;
-        flex-wrap: wrap;
+    .login-box {
+        padding: 25px;
     }
+
+}
+
+@media (max-width: 400px) {
+
+    .home-nav {
+        gap: 12px;
+    }
+
+    .home-nav a {
+        font-size: 13px;
+    }
+
+    .topbar h2 {
+        font-size: 17px;
+    }
+
 }
