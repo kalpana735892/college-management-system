@@ -26,10 +26,19 @@
                    placeholder="Enter Username"
                    required>
 
-            <input type="password"
-                   id="password"
-                   placeholder="Enter Password"
-                   required>
+            <!-- PASSWORD WITH EYE ICON -->
+            <div class="password-container">
+                <input type="password"
+                       id="password"
+                       placeholder="Enter Password"
+                       required>
+
+                <span class="toggle-password"
+                      onclick="togglePassword()"
+                      title="Show Password">
+                    👁
+                </span>
+            </div>
 
             <button type="submit">Login</button>
 
@@ -242,6 +251,19 @@
 </div>
 
 <script src="script.js"></script>
+
+<!-- PASSWORD EYE FUNCTION -->
+<script>
+function togglePassword() {
+    const password = document.getElementById("password");
+
+    if (password.type === "password") {
+        password.type = "text";
+    } else {
+        password.type = "password";
+    }
+}
+</script>
 
 </body>
 </html>
