@@ -1,95 +1,619 @@
 
-/* =====================================
-   STUDENT DETAILS DESIGN ONLY
-===================================== */
+/* =========================================
+   SRI SRNM POLYTECHNIC COLLEGE
+   LMS DASHBOARD DESIGN
+========================================= */
 
-#studentCards {
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f7fb;
+    color: #263445;
+}
+
+/* =========================================
+   LOGIN PAGE
+========================================= */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f1f5fb;
+    padding: 25px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 950px;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.10);
+}
+
+.login-image {
+    width: 55%;
+}
+
+.login-image img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
     display: block;
+}
+
+.login-box {
+    width: 45%;
+    padding: 35px;
+    text-align: center;
+}
+
+.login-box h1 {
+    color: #244ba8;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.login-box h2 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.login-box p {
+    margin-bottom: 20px;
+    color: #64748b;
+}
+
+.login-box h3 {
+    margin: 25px 0 20px;
+}
+
+.login-box input {
     width: 100%;
-    padding: 20px 0;
-}
-
-.student-details-layout {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 25px;
-    width: 100%;
-    align-items: stretch;
-}
-
-.student-panel {
-    background: #ffffff;
-    padding: 28px;
-    border-radius: 14px;
-    border: 1px solid #e0e7f0;
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
-    min-height: 250px;
-    width: 100%;
-}
-
-.student-panel h3 {
-    color: #173b70;
-    font-size: 21px;
-    margin-bottom: 18px;
-    padding-bottom: 12px;
-    border-bottom: 2px solid #e7eef8;
-}
-
-.student-panel p {
+    padding: 12px;
     margin-bottom: 15px;
-    color: #53657c;
-    font-size: 14px;
-}
-
-.student-panel input {
-    display: block;
-    width: 100%;
-    padding: 13px;
-    margin-bottom: 15px;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
-    font-size: 15px;
-    background: #f9fbff;
-}
-
-.student-panel input:focus {
+    border: 1px solid #d5dce8;
+    border-radius: 5px;
     outline: none;
-    border-color: #2874c7;
 }
 
-.student-panel button {
-    display: block;
+.login-box input:focus {
+    border-color: #3159b7;
+}
+
+.login-box button {
     width: 100%;
-    padding: 13px;
-    background: #173b70;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    background: #244ba8;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.login-box button:hover {
+    background: #17377f;
+}
+
+
+/* =========================================
+   DASHBOARD TOPBAR
+========================================= */
+
+.dashboard-page {
+    min-height: 100vh;
+}
+
+.topbar {
+    height: 65px;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 25px;
+    border-bottom: 1px solid #e5e9f0;
+    position: relative;
+    z-index: 2;
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.topbar-left h2 {
+    color: #244ba8;
+    font-size: 22px;
+}
+
+.topbar-left span {
+    font-size: 13px;
+    color: #68758a;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 13px;
+}
+
+.topbar-right button {
+    background: #244ba8;
     color: white;
     border: none;
+    padding: 9px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   DASHBOARD LAYOUT
+========================================= */
+
+.dashboard-layout {
+    display: flex;
+    min-height: calc(100vh - 65px);
+}
+
+
+/* =========================================
+   LEFT SIDEBAR
+========================================= */
+
+.sidebar {
+    width: 220px;
+    min-width: 220px;
+    background: #244ba8;
+    color: white;
+    padding: 22px 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h3 {
+    font-size: 12px;
+    color: #b9c9f0;
+    margin: 5px 12px 20px;
+    letter-spacing: 1px;
+}
+
+.menu-btn {
+    width: 100%;
+    padding: 13px 14px;
+    margin-bottom: 5px;
+    border: none;
+    background: transparent;
+    color: white;
+    text-align: left;
+    font-size: 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.menu-btn:hover,
+.menu-btn.active {
+    background: #17377f;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 20px 10px 5px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    font-size: 11px;
+    line-height: 22px;
+    color: #dce6ff;
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 25px 30px;
+}
+
+.content-section[hidden] {
+    display: none !important;
+}
+
+.welcome-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 23px;
+}
+
+.welcome-section h2 {
+    font-size: 23px;
+    color: #263445;
+    margin-bottom: 7px;
+}
+
+.welcome-section p {
+    font-size: 13px;
+    color: #7b8798;
+}
+
+
+/* =========================================
+   DASHBOARD CARDS
+========================================= */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid #e4e9f0;
     border-radius: 7px;
+    padding: 20px;
+    min-height: 110px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+
+.stat-card h3 {
+    color: #7a8798;
+    font-size: 13px;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.stat-card h2 {
+    font-size: 27px;
+    color: #244ba8;
+}
+
+
+/* =========================================
+   DASHBOARD GRID
+========================================= */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.dashboard-panel {
+    background: white;
+    border: 1px solid #e4e9f0;
+    border-radius: 7px;
+    padding: 20px;
+    min-height: 190px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+
+.dashboard-panel h3 {
     font-size: 15px;
-    font-weight: bold;
+    color: #263445;
+    margin-bottom: 22px;
 }
 
-.student-panel button:hover {
-    background: #2865a8;
+
+/* =========================================
+   USERS DONUT CHART
+========================================= */
+
+.users-chart {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5px 0 15px;
 }
 
-#findMessage,
-#addMessage {
-    margin-top: 12px;
+.donut-chart {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #4267df 0% 70%,
+        #244ba8 70% 100%
+    );
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.donut-inner {
+    width: 88px;
+    height: 88px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.donut-inner h2 {
+    font-size: 23px;
+    color: #263445;
+}
+
+.donut-inner span {
+    font-size: 10px;
+    color: #7b8798;
+}
+
+.chart-legend {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    font-size: 11px;
+    color: #64748b;
+}
+
+
+/* =========================================
+   OVERVIEW
+========================================= */
+
+.overview-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.overview-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #64748b;
+    gap: 10px;
+}
+
+.overview-item strong {
+    color: #263445;
     font-size: 14px;
 }
 
-.student-report {
-    background: white;
-    padding: 22px;
-    margin-top: 22px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
-    width: 100%;
+
+/* =========================================
+   QUICK ACTIONS
+========================================= */
+
+.quick-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
-@media (max-width: 768px) {
-    .student-details-layout {
+.quick-actions button {
+    border: none;
+    background: transparent;
+    color: #46566b;
+    text-align: left;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.quick-actions button:hover {
+    color: #244ba8;
+}
+
+
+/* =========================================
+   PROGRESS CIRCLE
+========================================= */
+
+.progress-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5px 0 15px;
+}
+
+.progress-circle {
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #52bd69 0deg 270deg,
+        #e8edf4 270deg 360deg
+    );
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.progress-circle > div {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.progress-circle h2 {
+    color: #244ba8;
+    font-size: 23px;
+}
+
+.progress-circle span {
+    font-size: 11px;
+    color: #7b8798;
+}
+
+.progress-note {
+    text-align: center;
+    color: #7b8798;
+    font-size: 12px;
+}
+
+
+/* =========================================
+   OTHER CONTENT SECTIONS
+========================================= */
+
+.content-section > h2 {
+    font-size: 22px;
+    margin-bottom: 22px;
+    color: #263445;
+}
+
+#studentCards,
+#marksContent,
+#attendanceContent,
+#rankContent,
+#reportContent {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    border: 1px solid #e4e9f0;
+    overflow-x: auto;
+}
+
+
+/* =========================================
+   TABLES
+========================================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th {
+    background: #244ba8;
+    color: white;
+    padding: 13px;
+    text-align: left;
+    font-size: 13px;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e9f0;
+    font-size: 13px;
+}
+
+tr:hover td {
+    background: #f5f7fc;
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+button {
+    transition: 0.2s;
+}
+
+input,
+select {
+    padding: 10px;
+    border: 1px solid #d5dce8;
+    border-radius: 5px;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: #244ba8;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .login-container {
+        flex-direction: column;
+    }
+
+    .login-image,
+    .login-box {
+        width: 100%;
+    }
+
+    .login-image img {
+        height: 220px;
+    }
+
+    .topbar {
+        padding: 0 12px;
+    }
+
+    .topbar-left span {
+        display: none;
+    }
+
+    .sidebar {
+        width: 155px;
+        min-width: 155px;
+        padding: 15px 7px;
+    }
+
+    .menu-btn {
+        font-size: 12px;
+        padding: 12px 8px;
+    }
+
+    .main-content {
+        padding: 15px;
+    }
+
+    .dashboard-grid {
         grid-template-columns: 1fr;
     }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .welcome-section h2 {
+        font-size: 19px;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
 }
