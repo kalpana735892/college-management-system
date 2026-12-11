@@ -4,120 +4,356 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SRI SRNM POLYTECHNIC COLLEGE</title>
-    <link rel="stylesheet" href="style.css">
+    <title>SRI SRNM - Learning Management System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #ffffff;
+            color: #17233c;
+        }
+
+        header {
+            width: 100%;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            box-shadow: 0 2px 12px #00000010;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+            color: #243b80;
+        }
+
+        .logo span {
+            display: block;
+            font-size: 11px;
+            color: #555;
+            margin-top: 5px;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #26334d;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #6254dc;
+        }
+
+        .login-btn {
+            background: #6254dc;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 7px;
+        }
+
+        .hero {
+            padding: 90px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            background: #f3f5ff;
+            min-height: 500px;
+        }
+
+        .hero-content {
+            max-width: 550px;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 22px;
+            color: #172c62;
+        }
+
+        .hero-content p {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #59647a;
+            margin-bottom: 30px;
+        }
+
+        .primary-btn {
+            display: inline-block;
+            padding: 15px 28px;
+            background: #6254dc;
+            color: white;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .hero-image {
+            width: 45%;
+            min-height: 300px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #dfe5ff, #bfcaff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 100px;
+        }
+
+        section {
+            padding: 75px 7%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 34px;
+            color: #172c62;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            color: #68738a;
+            line-height: 1.7;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature-card {
+            padding: 30px;
+            border: 1px solid #e7e9f2;
+            border-radius: 14px;
+            background: white;
+            box-shadow: 0 5px 20px #00000008;
+        }
+
+        .feature-card .emoji {
+            font-size: 42px;
+            margin-bottom: 18px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 12px;
+            color: #263b75;
+        }
+
+        .feature-card p {
+            color: #68738a;
+            line-height: 1.7;
+        }
+
+        .about {
+            background: #f7f8ff;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: auto;
+            line-height: 1.9;
+            color: #59647a;
+        }
+
+        .contact {
+            background: #eef0ff;
+        }
+
+        footer {
+            background: #17264d;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 800px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 60px 7%;
+            }
+
+            .hero-content h1 {
+                font-size: 35px;
+            }
+
+            .hero-image {
+                width: 100%;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <div id="dashboardPage">
+    <!-- NAVIGATION -->
+    <header>
+        <div class="logo">
+            SRI SRNM
+            <span>POLYTECHNIC COLLEGE, SATTUR</span>
+        </div>
 
-        <header class="topbar">
-            <div>
-                <h2>SRI SRNM POLYTECHNIC COLLEGE</h2>
-                <p>COLLEGE MANAGEMENT SYSTEM</p>
-            </div>
-            <div>
-                Administrator
-                <button onclick="logout()">Logout</button>
-            </div>
-        </header>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="#courses">Courses</a>
+            <a href="#contact">Contact</a>
+            <a href="#" class="login-btn">Login</a>
+        </nav>
+    </header>
 
-        <aside class="sidebar">
-            <h3>MAIN MENU</h3>
-            <button onclick="showSection('home')">🏠 Home</button>
-            <button onclick="showSection('users')">👥 Users</button>
-            <button onclick="showSection('courses')">📚 Courses</button>
-            <button onclick="showSection('attendance')">📅 Attendance</button>
-            <button onclick="showSection('rank')">🏆 Student Rank</button>
-            <button onclick="showSection('reports')">📊 Reports</button>
-        </aside>
+    <!-- HOME -->
+    <div class="hero" id="home">
+        <div class="hero-content">
+            <h1>Learn Better. Grow Smarter.</h1>
 
-        <main class="main-content">
+            <p>
+                Welcome to SRI SRNM Polytechnic College Learning
+                Management System. Learn new skills, access courses,
+                and improve your knowledge through online learning.
+            </p>
 
-            <section id="home" class="content-section">
-                <h2>SRI SRNM POLYTECHNIC COLLEGE</h2>
-                <p>Sattur</p>
-            </section>
+            <a href="#courses" class="primary-btn">Explore Courses</a>
+        </div>
 
-            <section id="users" class="content-section">
-                <h2>Student Details</h2>
-
-                <div class="student-container">
-
-                    <!-- LEFT SIDE: FIND STUDENT -->
-                    <div class="student-box">
-                        <h3>🔍 Find Student</h3>
-                        <p>Search using Name and Register Number</p>
-
-                        <input
-                            type="text"
-                            id="searchName"
-                            placeholder="Enter Name"
-                        >
-
-                        <input
-                            type="text"
-                            id="searchRegNo"
-                            placeholder="Register Number"
-                        >
-
-                        <button onclick="searchStudent()">
-                            Find Student
-                        </button>
-
-                        <div id="searchResult"></div>
-                    </div>
-
-                    <!-- RIGHT SIDE: ADD STUDENT -->
-                    <div class="student-box">
-                        <h3>➕ Add New Student</h3>
-                        <p>Enter new student information</p>
-
-                        <input
-                            type="text"
-                            id="studentName"
-                            placeholder="Student Name"
-                        >
-
-                        <input
-                            type="text"
-                            id="registerNumber"
-                            placeholder="Register Number"
-                        >
-
-                        <button onclick="addStudent()">
-                            Add Student
-                        </button>
-
-                        <p id="addMessage"></p>
-                    </div>
-
-                </div>
-            </section>
-
-            <section id="courses" class="content-section">
-                <h2>Courses</h2>
-            </section>
-
-            <section id="attendance" class="content-section">
-                <h2>Attendance</h2>
-                <div id="attendanceContent"></div>
-            </section>
-
-            <section id="rank" class="content-section">
-                <h2>Student Rank</h2>
-                <div id="rankContent"></div>
-            </section>
-
-            <section id="reports" class="content-section">
-                <h2>Reports</h2>
-                <div id="reportContent"></div>
-            </section>
-
-        </main>
+        <div class="hero-image">
+            🎓
+        </div>
     </div>
 
-    <script src="script.js"></script>
+    <!-- ABOUT -->
+    <section class="about" id="about">
+        <h2 class="section-title">About Our LMS</h2>
+
+        <p class="about-content">
+            Our Learning Management System provides a simple
+            and effective platform for students and teachers.
+            Students can access learning materials, view courses,
+            and improve their academic knowledge in one place.
+        </p>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features">
+        <h2 class="section-title">Our Features</h2>
+
+        <p class="section-description">
+            A simple platform designed to make learning
+            easier and more organized.
+        </p>
+
+        <div class="features">
+
+            <div class="feature-card">
+                <div class="emoji">📚</div>
+                <h3>Online Courses</h3>
+                <p>Access learning materials and course information online.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="emoji">👨‍🎓</div>
+                <h3>Student Learning</h3>
+                <p>Students can learn and improve their knowledge.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="emoji">📊</div>
+                <h3>Progress Tracking</h3>
+                <p>Track learning progress and academic activities.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- COURSES -->
+    <section class="about" id="courses">
+        <h2 class="section-title">Explore Our Courses</h2>
+
+        <p class="section-description">
+            Discover educational subjects and learning resources
+            available through our college learning platform.
+        </p>
+
+        <div class="features">
+
+            <div class="feature-card">
+                <div class="emoji">💻</div>
+                <h3>Computer Engineering</h3>
+                <p>Learn computer fundamentals and programming concepts.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="emoji">🌐</div>
+                <h3>Web Technology</h3>
+                <p>Understand website design and development.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="emoji">🤖</div>
+                <h3>Artificial Intelligence</h3>
+                <p>Explore modern AI concepts and applications.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Start Your Learning Journey</h2>
+
+        <p class="section-description">
+            Welcome to SRI SRNM Polytechnic College.
+            Learn, explore, and grow with us.
+        </p>
+
+        <a href="#home" class="primary-btn">Get Started</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <h3>SRI SRNM POLYTECHNIC COLLEGE</h3>
+        <p>Sattur</p>
+        <p>Learning Management System</p>
+        <p>© 2026 SRI SRNM Polytechnic College. All Rights Reserved.</p>
+    </footer>
 
 </body>
 </html>
