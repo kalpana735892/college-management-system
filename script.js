@@ -73,7 +73,8 @@ try {
 }
 
 
-// NORMALIZE SAVED DATA
+// NORMALIZE STUDENT DATA
+
 students = students.map(student => ({
     name: String(student.name || ""),
     reg: String(student.reg || ""),
@@ -151,6 +152,50 @@ function getStudentRanks() {
 }
 
 
+function getRank(student) {
+    const rankedStudents = getStudentRanks();
+
+    return rankedStudents.findIndex(
+        item => item.reg === student.reg
+    ) + 1;
+}
+
+
+// ==========================================
+// HOME PAGE AND LOGIN NAVIGATION
+// ==========================================
+
+function showHome() {
+    document.getElementById("homePage").style.display = "block";
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("dashboardPage").style.display = "none";
+
+    window.scrollTo(0, 0);
+}
+
+
+function showLogin() {
+    document.getElementById("homePage").style.display = "none";
+    document.getElementById("loginPage").style.display = "flex";
+    document.getElementById("dashboardPage").style.display = "none";
+
+    document.getElementById("loginMessage").textContent = "";
+
+    window.scrollTo(0, 0);
+}
+
+
+function togglePassword() {
+    const password = document.getElementById("password");
+
+    if (password.type === "password") {
+        password.type = "text";
+    } else {
+        password.type = "password";
+    }
+}
+
+
 // ==========================================
 // LOGIN
 // ==========================================
@@ -164,6 +209,8 @@ function login(event) {
     const message = document.getElementById("loginMessage");
 
     if (username === USERNAME && password === PASSWORD) {
+
+        document.getElementById("homePage").style.display = "none";
         document.getElementById("loginPage").style.display = "none";
         document.getElementById("dashboardPage").style.display = "block";
 
@@ -171,6 +218,8 @@ function login(event) {
 
         refreshAll();
         showSection("dashboard");
+
+        window.scrollTo(0, 0);
 
     } else {
         message.textContent = "Invalid Username or Password!";
@@ -184,9 +233,13 @@ function login(event) {
 
 function logout() {
     document.getElementById("dashboardPage").style.display = "none";
-    document.getElementById("loginPage").style.display = "flex";
+    document.getElementById("homePage").style.display = "block";
+    document.getElementById("loginPage").style.display = "none";
+
     document.getElementById("loginForm").reset();
     document.getElementById("loginMessage").textContent = "";
+
+    window.scrollTo(0, 0);
 }
 
 
@@ -195,6 +248,7 @@ function logout() {
 // ==========================================
 
 function showSection(sectionName) {
+
     document.querySelectorAll(".content-section").forEach(section => {
         section.hidden = true;
     });
@@ -230,10 +284,25 @@ function showSection(sectionName) {
 
 
 // ==========================================
+// REFRESH ALL SECTIONS
+// ==========================================
+
+function refreshAll() {
+    displayDashboard();
+    displayStudents();
+    displayMarks();
+    displayAttendance();
+    displayRank();
+    displayReports();
+}
+
+
+// ==========================================
 // DASHBOARD
 // ==========================================
 
 function displayDashboard() {
+
     const container = document.getElementById("dashboardCards");
 
     if (!container) return;
@@ -254,7 +323,6 @@ function displayDashboard() {
 
     const topStudent = getStudentRanks()[0];
 
-    // TOP DASHBOARD CARDS
     container.innerHTML = `
         <div class="stat-card">
             <h3>Total Students</h3>
@@ -281,58 +349,6 @@ function displayDashboard() {
             <h2>${topStudent ? escapeHTML(topStudent.name) : "-"}</h2>
         </div>
     `;
-
-    // OVERVIEW DETAILS
-    const overviewValues = {
-        totalUserCount: total,
-        overviewStudents: total,
-        overviewPresent: present,
-        overviewAbsent: absent,
-        overviewAttendance: percentage.toFixed(1) + "%",
-        overviewTopStudent: topStudent ? topStudent.name : "-"
-    };
-
-    Object.entries(overviewValues).forEach(([id, value]) => {
-        const element = document.getElementById(id);
-
-        if (element) {
-            element.textContent = value;
-        }
-    });
-
-    // USERS DONUT CHART
-    const presentPercentage = total > 0
-        ? (present / total) * 100
-        : 0;
-
-    const donut = document.querySelector(".donut-chart");
-
-    if (donut) {
-        donut.style.background = `
-            conic-gradient(
-                #4267df 0% ${presentPercentage}%,
-                #244ba8 ${presentPercentage}% 100%
-            )
-        `;
-    }
-
-    // ATTENDANCE PROGRESS CIRCLE
-    const progressText = document.getElementById("progressPercentage");
-
-    if (progressText) {
-        progressText.textContent = percentage.toFixed(1) + "%";
-    }
-
-    const progress = document.querySelector(".progress-circle");
-
-    if (progress) {
-        progress.style.background = `
-            conic-gradient(
-                #52bd69 0% ${percentage}%,
-                #e8edf4 ${percentage}% 100%
-            )
-        `;
-    }
 }
 
 
@@ -341,6 +357,7 @@ function displayDashboard() {
 // ==========================================
 
 function displayStudents() {
+
     const container = document.getElementById("studentCards");
 
     if (!container) return;
@@ -349,41 +366,56 @@ function displayStudents() {
         <div class="student-details-layout">
 
             <div class="student-panel">
+
                 <h3>🔍 Find Student</h3>
+
                 <p>Search using Name and Register Number</p>
 
-                <input type="text"
+                <input
+                    type="text"
                     id="findStudentName"
-                    placeholder="Enter Student Name">
+                    placeholder="Enter Student Name"
+                >
 
-                <input type="text"
+                <input
+                    type="text"
                     id="findStudentReg"
-                    placeholder="Enter Register Number">
+                    placeholder="Enter Register Number"
+                >
 
                 <button type="button" onclick="findStudent()">
                     Find Student
                 </button>
 
                 <p id="findMessage"></p>
+
             </div>
 
+
             <div class="student-panel">
+
                 <h3>➕ Add New Student</h3>
+
                 <p>Enter new student information</p>
 
-                <input type="text"
+                <input
+                    type="text"
                     id="newStudentName"
-                    placeholder="Enter Student Name">
+                    placeholder="Enter Student Name"
+                >
 
-                <input type="text"
+                <input
+                    type="text"
                     id="newStudentReg"
-                    placeholder="Enter Register Number">
+                    placeholder="Enter Register Number"
+                >
 
                 <button type="button" onclick="addStudent()">
                     Add Student
                 </button>
 
                 <p id="addMessage"></p>
+
             </div>
 
         </div>
@@ -398,6 +430,7 @@ function displayStudents() {
 // ==========================================
 
 function findStudent() {
+
     const name = document.getElementById("findStudentName")
         .value.trim().toLowerCase();
 
@@ -426,104 +459,78 @@ function findStudent() {
 
     message.textContent = "Student found successfully!";
 
-    const rank = getStudentRanks().findIndex(
-        item => item.reg === student.reg
-    ) + 1;
-
     result.innerHTML = `
-        <div class="student-report">
-            <h3>Student Report</h3>
+        <h3>Student Result</h3>
 
-            <div class="student-info">
-                <div>
-                    <span>Student Name</span>
-                    <strong>${escapeHTML(student.name)}</strong>
-                </div>
+        <table>
+            <tr>
+                <th>Student Name</th>
+                <td>${escapeHTML(student.name)}</td>
+            </tr>
 
-                <div>
-                    <span>Register Number</span>
-                    <strong>${escapeHTML(student.reg)}</strong>
-                </div>
+            <tr>
+                <th>Register Number</th>
+                <td>${escapeHTML(student.reg)}</td>
+            </tr>
 
-                <div>
-                    <span>Attendance</span>
-                    <strong>${escapeHTML(student.attendance)}</strong>
-                </div>
-            </div>
+            <tr>
+                <th>Total Marks</th>
+                <td>${getTotal(student)} / 500</td>
+            </tr>
 
-            <h4>Subject Wise Marks</h4>
+            <tr>
+                <th>Average</th>
+                <td>${getAverage(student).toFixed(2)}</td>
+            </tr>
 
-            <div class="student-table">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Subject</th>
-                            <th>Marks Obtained</th>
-                            <th>Maximum Marks</th>
-                        </tr>
-                    </thead>
+            <tr>
+                <th>Percentage</th>
+                <td>${getPercentage(student).toFixed(2)}%</td>
+            </tr>
 
-                    <tbody>
-                        ${student.marks.map((mark, index) => `
-                            <tr>
-                                <td>Subject ${index + 1}</td>
-                                <td>${mark}</td>
-                                <td>100</td>
-                            </tr>
-                        `).join("")}
-                    </tbody>
-                </table>
-            </div>
+            <tr>
+                <th>Grade</th>
+                <td>${getGrade(student)}</td>
+            </tr>
 
-            <div class="student-summary">
-                <div>
-                    <span>Total Marks</span>
-                    <strong>${getTotal(student)} / 500</strong>
-                </div>
+            <tr>
+                <th>Rank</th>
+                <td>${getRank(student)}</td>
+            </tr>
 
-                <div>
-                    <span>Average Marks</span>
-                    <strong>${getAverage(student).toFixed(1)}</strong>
-                </div>
-
-                <div>
-                    <span>Percentage</span>
-                    <strong>${getPercentage(student).toFixed(1)}%</strong>
-                </div>
-
-                <div>
-                    <span>Grade</span>
-                    <strong>${getGrade(student)}</strong>
-                </div>
-
-                <div>
-                    <span>Student Rank</span>
-                    <strong>${rank}</strong>
-                </div>
-            </div>
-        </div>
+            <tr>
+                <th>Attendance</th>
+                <td>${escapeHTML(student.attendance)}</td>
+            </tr>
+        </table>
     `;
 }
 
 
 // ==========================================
-// ADD STUDENT
+// ADD NEW STUDENT
 // ==========================================
 
 function addStudent() {
-    const name = document.getElementById("newStudentName").value.trim();
-    const reg = document.getElementById("newStudentReg").value.trim();
+
+    const name = document.getElementById("newStudentName")
+        .value.trim();
+
+    const reg = document.getElementById("newStudentReg")
+        .value.trim();
 
     const message = document.getElementById("addMessage");
 
     if (!name || !reg) {
-        message.textContent = "Please enter Name and Register Number.";
+        message.textContent = "Please enter Student Name and Register Number.";
         return;
     }
 
-    const exists = students.some(student => student.reg === reg);
+    const alreadyExists = students.some(
+        student => student.reg === reg
+    );
 
-    if (exists) {
+    if (alreadyExists) {
         message.textContent = "Register Number already exists!";
         return;
     }
@@ -538,10 +545,10 @@ function addStudent() {
     saveData();
     refreshAll();
 
-    const updatedMessage = document.getElementById("addMessage");
+    const newMessage = document.getElementById("addMessage");
 
-    if (updatedMessage) {
-        updatedMessage.textContent = "Student added successfully!";
+    if (newMessage) {
+        newMessage.textContent = "Student added successfully!";
     }
 }
 
@@ -551,6 +558,7 @@ function addStudent() {
 // ==========================================
 
 function displayMarks() {
+
     const container = document.getElementById("marksContent");
 
     if (!container) return;
@@ -563,7 +571,7 @@ function displayMarks() {
     container.innerHTML = `
         <h3>Enter Student Marks</h3>
 
-        <label>Choose Student</label>
+        <label>Select Student:</label>
 
         <select id="marksStudent">
             ${students.map((student, index) => `
@@ -574,15 +582,22 @@ function displayMarks() {
         </select>
 
         <div class="marks-inputs">
-            ${[1, 2, 3, 4, 5].map((number, index) => `
-                <input
-                    type="number"
-                    id="mark${index}"
-                    min="0"
-                    max="100"
-                    placeholder="Subject ${number}"
-                    value="0">
-            `).join("")}
+
+            <label>Subject 1</label>
+            <input type="number" id="mark0" min="0" max="100">
+
+            <label>Subject 2</label>
+            <input type="number" id="mark1" min="0" max="100">
+
+            <label>Subject 3</label>
+            <input type="number" id="mark2" min="0" max="100">
+
+            <label>Subject 4</label>
+            <input type="number" id="mark3" min="0" max="100">
+
+            <label>Subject 5</label>
+            <input type="number" id="mark4" min="0" max="100">
+
         </div>
 
         <button type="button" onclick="saveMarks()">
@@ -592,16 +607,16 @@ function displayMarks() {
         <p id="marksMessage"></p>
     `;
 
-    loadSelectedMarks();
+    const select = document.getElementById("marksStudent");
 
-    document.getElementById("marksStudent").addEventListener(
-        "change",
-        loadSelectedMarks
-    );
+    select.addEventListener("change", loadSelectedMarks);
+
+    loadSelectedMarks();
 }
 
 
 function loadSelectedMarks() {
+
     const select = document.getElementById("marksStudent");
 
     if (!select || students.length === 0) return;
@@ -611,41 +626,38 @@ function loadSelectedMarks() {
     if (!student) return;
 
     for (let i = 0; i < 5; i++) {
-        const input = document.getElementById("mark" + i);
-
-        if (input) {
-            input.value = student.marks[i] ?? 0;
-        }
+        document.getElementById("mark" + i).value = student.marks[i];
     }
+
+    document.getElementById("marksMessage").textContent = "";
 }
 
 
 function saveMarks() {
-    const index = Number(document.getElementById("marksStudent").value);
 
-    if (!students[index]) return;
+    const select = document.getElementById("marksStudent");
+
+    if (!select || students.length === 0) return;
+
+    const student = students[Number(select.value)];
 
     const marks = [];
 
     for (let i = 0; i < 5; i++) {
-        const input = document.getElementById("mark" + i);
-        const value = Number(input.value);
 
-        if (
-            input.value === "" ||
-            value < 0 ||
-            value > 100 ||
-            !Number.isFinite(value)
-        ) {
+        const input = document.getElementById("mark" + i);
+        const value = input.value.trim();
+
+        if (value === "" || Number(value) < 0 || Number(value) > 100) {
             document.getElementById("marksMessage").textContent =
-                "Marks must be between 0 and 100.";
+                "Enter marks between 0 and 100 for all subjects.";
             return;
         }
 
-        marks.push(value);
+        marks.push(Number(value));
     }
 
-    students[index].marks = marks;
+    student.marks = marks;
 
     saveData();
     refreshAll();
@@ -663,33 +675,45 @@ function saveMarks() {
 // ==========================================
 
 function displayAttendance() {
+
     const container = document.getElementById("attendanceContent");
 
     if (!container) return;
 
+    if (students.length === 0) {
+        container.innerHTML = "<p>No students available.</p>";
+        return;
+    }
+
     container.innerHTML = `
-        <h3>Student Attendance</h3>
+        <h3>Update Student Attendance</h3>
 
-        ${students.map((student, index) => `
-            <div class="attendance-row">
-                <span>
-                    ${escapeHTML(student.name)} -
-                    ${escapeHTML(student.reg)}
-                </span>
+        <div class="attendance-list">
 
-                <select id="attendance${index}">
-                    <option value="Present"
-                        ${student.attendance === "Present" ? "selected" : ""}>
-                        Present
-                    </option>
+            ${students.map((student, index) => `
+                <div class="attendance-row">
 
-                    <option value="Absent"
-                        ${student.attendance === "Absent" ? "selected" : ""}>
-                        Absent
-                    </option>
-                </select>
-            </div>
-        `).join("")}
+                    <label>
+                        ${escapeHTML(student.name)}
+                        (${escapeHTML(student.reg)})
+                    </label>
+
+                    <select id="attendance${index}">
+                        <option value="Present"
+                            ${student.attendance === "Present" ? "selected" : ""}>
+                            Present
+                        </option>
+
+                        <option value="Absent"
+                            ${student.attendance === "Absent" ? "selected" : ""}>
+                            Absent
+                        </option>
+                    </select>
+
+                </div>
+            `).join("")}
+
+        </div>
 
         <button type="button" onclick="saveAttendance()">
             Save Attendance
@@ -701,7 +725,9 @@ function displayAttendance() {
 
 
 function saveAttendance() {
+
     students.forEach((student, index) => {
+
         const select = document.getElementById("attendance" + index);
 
         if (select) {
@@ -724,130 +750,110 @@ function saveAttendance() {
 // STUDENT RANK
 // ==========================================
 
-function displayRanks() {
+function displayRank() {
+
     const container = document.getElementById("rankContent");
 
     if (!container) return;
 
     const rankedStudents = getStudentRanks();
 
+    if (rankedStudents.length === 0) {
+        container.innerHTML = "<p>No students available.</p>";
+        return;
+    }
+
     container.innerHTML = `
-        <h3>Student Rank List</h3>
+        <h3>Student Ranking</h3>
 
-        <div class="student-table">
-            <table>
-                <thead>
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Name</th>
+                    <th>Register Number</th>
+                    <th>Total Marks</th>
+                    <th>Percentage</th>
+                    <th>Grade</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                ${rankedStudents.map((student, index) => `
                     <tr>
-                        <th>Rank</th>
-                        <th>Name</th>
-                        <th>Register Number</th>
-                        <th>Total Marks</th>
-                        <th>Average Marks</th>
-                        <th>Percentage</th>
+                        <td>${index + 1}</td>
+                        <td>${escapeHTML(student.name)}</td>
+                        <td>${escapeHTML(student.reg)}</td>
+                        <td>${getTotal(student)} / 500</td>
+                        <td>${getPercentage(student).toFixed(2)}%</td>
+                        <td>${getGrade(student)}</td>
                     </tr>
-                </thead>
-
-                <tbody>
-                    ${rankedStudents.map((student, index) => `
-                        <tr>
-                            <td>${index + 1}</td>
-                            <td>${escapeHTML(student.name)}</td>
-                            <td>${escapeHTML(student.reg)}</td>
-                            <td>${getTotal(student)} / 500</td>
-                            <td>${getAverage(student).toFixed(1)}</td>
-                            <td>${getPercentage(student).toFixed(1)}%</td>
-                        </tr>
-                    `).join("")}
-                </tbody>
-            </table>
-        </div>
+                `).join("")}
+            </tbody>
+        </table>
     `;
 }
 
 
 // ==========================================
-// REPORTS
+// STUDENT REPORTS
 // ==========================================
 
 function displayReports() {
+
     const container = document.getElementById("reportContent");
 
     if (!container) return;
 
+    if (students.length === 0) {
+        container.innerHTML = "<p>No student reports available.</p>";
+        return;
+    }
+
     container.innerHTML = `
-        <h3>Individual Student Reports</h3>
+        <h3>Student Performance Reports</h3>
 
-        <div class="student-table">
-            <table>
-                <thead>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Register Number</th>
+                    <th>Total Marks</th>
+                    <th>Percentage</th>
+                    <th>Grade</th>
+                    <th>Attendance</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                ${students.map(student => `
                     <tr>
-                        <th>Rank</th>
-                        <th>Name</th>
-                        <th>Register Number</th>
-                        <th>Total Marks</th>
-                        <th>Percentage</th>
-                        <th>Grade</th>
-                        <th>Attendance</th>
+                        <td>${escapeHTML(student.name)}</td>
+                        <td>${escapeHTML(student.reg)}</td>
+                        <td>${getTotal(student)} / 500</td>
+                        <td>${getPercentage(student).toFixed(2)}%</td>
+                        <td>${getGrade(student)}</td>
+                        <td>${escapeHTML(student.attendance)}</td>
                     </tr>
-                </thead>
-
-                <tbody>
-                    ${getStudentRanks().map((student, index) => `
-                        <tr>
-                            <td>${index + 1}</td>
-                            <td>${escapeHTML(student.name)}</td>
-                            <td>${escapeHTML(student.reg)}</td>
-                            <td>${getTotal(student)} / 500</td>
-                            <td>${getPercentage(student).toFixed(1)}%</td>
-                            <td>${getGrade(student)}</td>
-                            <td>${escapeHTML(student.attendance)}</td>
-                        </tr>
-                    `).join("")}
-                </tbody>
-            </table>
-        </div>
+                `).join("")}
+            </tbody>
+        </table>
     `;
 }
 
 
 // ==========================================
-// REFRESH ALL SECTIONS
-// ==========================================
-
-function refreshAll() {
-    displayDashboard();
-    displayStudents();
-    displayMarks();
-    displayAttendance();
-    displayRanks();
-    displayReports();
-}
-
-
-// ==========================================
-// INITIALIZE APP
+// INITIALIZE WEBSITE
 // ==========================================
 
 function initializeApp() {
-    const loginPage = document.getElementById("loginPage");
-    const dashboardPage = document.getElementById("dashboardPage");
 
-    if (loginPage) {
-        loginPage.style.display = "flex";
-    }
-
-    if (dashboardPage) {
-        dashboardPage.style.display = "none";
-    }
+    document.getElementById("homePage").style.display = "block";
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("dashboardPage").style.display = "none";
 
     refreshAll();
 }
 
 
-// ==========================================
-// START APP
-// ==========================================
-
-document.addEventListener("DOMContentLoaded", function () {
-    initializeApp();
-});
+document.addEventListener("DOMContentLoaded", initializeApp);
