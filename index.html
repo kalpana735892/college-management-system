@@ -1,176 +1,172 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>SRI SRNM - College Management System</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<!-- LOGIN PAGE -->
-<div id="loginPage">
-    <div class="login-container">
+    <!-- LOGIN PAGE -->
+    <div id="loginPage">
 
-        <div class="login-image">
+        <div class="login-box">
+
             <img src="college.image.webp" alt="Sri SRNM Polytechnic College">
+
+            <h2>SRI SRNM POLYTECHNIC COLLEGE</h2>
+            <h3>Administrator Login</h3>
+
+            <form onsubmit="login(event)">
+
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Username"
+                    required
+                >
+
+                <div class="password-box">
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Password"
+                        required
+                    >
+
+                    <span onclick="togglePassword()">👁</span>
+
+                </div>
+
+                <button type="submit">Login</button>
+
+                <p id="loginMessage"></p>
+
+            </form>
+
         </div>
 
-        <form class="login-form" onsubmit="login(event)">
-            <h2>Administrator Login</h2>
-
-            <input type="text" id="username"
-                   placeholder="Enter Username" required>
-
-            <div class="password-container">
-                <input type="password" id="password"
-                       placeholder="Enter Password" required>
-
-                <span class="toggle-password"
-                      onclick="togglePassword()"
-                      title="Show Password">
-                    👁
-                </span>
-            </div>
-
-            <button type="submit">Login</button>
-            <p id="loginMessage"></p>
-        </form>
-
     </div>
-</div>
 
 
-<!-- DASHBOARD -->
-<div id="dashboardPage" style="display:none;">
+    <!-- DASHBOARD PAGE -->
+    <div id="dashboardPage" style="display:none;">
 
-    <!-- HEADER -->
-    <header>
-        <h1>SRI SRNM POLYTECHNIC COLLEGE</h1>
-        <p>COLLEGE MANAGEMENT SYSTEM</p>
-    </header>
+        <!-- HEADER -->
+        <header class="topbar">
 
-    <!-- SIDEBAR + MAIN CONTENT -->
-    <div class="dashboard-layout">
+            <h2>SRI SRNM POLYTECHNIC COLLEGE</h2>
 
-        <!-- LEFT SIDEBAR -->
-        <aside class="sidebar">
+            <h3>COLLEGE MANAGEMENT SYSTEM</h3>
+
+        </header>
+
+
+        <!-- MAIN MENU -->
+        <nav class="sidebar">
 
             <h3>MAIN MENU</h3>
 
-            <button class="sidebar-btn"
-                    onclick="showSection('dashboard')">
+            <button onclick="showSection('dashboard')">
                 🏠 Dashboard
             </button>
 
-            <button class="sidebar-btn"
-                    onclick="showSection('students')">
+            <button onclick="showSection('students')">
                 👥 Student Details
             </button>
 
-            <button class="sidebar-btn"
-                    onclick="showSection('marks')">
+            <button onclick="showSection('marks')">
                 📝 Marks Entry
             </button>
 
-            <button class="sidebar-btn"
-                    onclick="showSection('attendance')">
+            <button onclick="showSection('attendance')">
                 📅 Attendance
             </button>
 
-            <button class="sidebar-btn"
-                    onclick="showSection('rank')">
+            <button onclick="showSection('rank')">
                 🏆 Student Rank
             </button>
 
-            <button class="sidebar-btn"
-                    onclick="showSection('reports')">
+            <button onclick="showSection('reports')">
                 📊 Reports
             </button>
 
-            <button class="sidebar-btn logout-btn"
-                    onclick="logout()">
+            <button onclick="logout()">
                 🚪 Logout
             </button>
 
-        </aside>
+        </nav>
 
 
-        <!-- RIGHT MAIN CONTENT -->
+        <!-- MAIN CONTENT -->
         <main class="main-content">
+
 
             <!-- DASHBOARD -->
             <section id="dashboard" class="content-section">
-                <h2>Student Dashboard</h2>
+
+                <h2>Dashboard</h2>
 
                 <div class="dashboard-cards">
 
                     <div class="card">
                         <h3>Total Students</h3>
-                        <h2 id="totalStudents">0</h2>
+                        <p id="totalStudents">0</p>
                     </div>
 
                     <div class="card">
                         <h3>Present Students</h3>
-                        <h2 id="presentStudents">0</h2>
+                        <p id="presentStudents">0</p>
                     </div>
 
                     <div class="card">
                         <h3>Absent Students</h3>
-                        <h2 id="absentStudents">0</h2>
+                        <p id="absentStudents">0</p>
                     </div>
 
                 </div>
+
             </section>
 
 
             <!-- STUDENT DETAILS -->
-            <section id="students" class="content-section"
-                     style="display:none;">
+            <section id="students" class="content-section" style="display:none;">
 
                 <h2>Student Details</h2>
 
-                <div class="student-container">
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Student Name"
+                >
 
-                    <div class="student-box">
-                        <h3>Find Student</h3>
+                <input
+                    type="text"
+                    id="reg"
+                    placeholder="Register Number"
+                >
 
-                        <input type="text" id="searchName"
-                               placeholder="Student Name">
+                <input
+                    type="text"
+                    id="department"
+                    placeholder="Department"
+                >
 
-                        <input type="text" id="searchReg"
-                               placeholder="Register Number">
-
-                        <button onclick="searchStudent()">
-                            Find Student
-                        </button>
-
-                        <div id="studentResult"></div>
-                    </div>
-
-                    <div class="student-box">
-                        <h3>Add New Student</h3>
-
-                        <input type="text" id="name"
-                               placeholder="Student Name">
-
-                        <input type="text" id="reg"
-                               placeholder="Register Number">
-
-                        <input type="text" id="department"
-                               placeholder="Department">
-
-                        <button onclick="addStudent()">
-                            Add Student
-                        </button>
-                    </div>
-
-                </div>
+                <button onclick="addStudent()">
+                    Add Student
+                </button>
 
                 <h3>Student List</h3>
 
                 <table>
+
                     <thead>
                         <tr>
                             <th>Name</th>
@@ -181,14 +177,35 @@
                     </thead>
 
                     <tbody id="studentTable"></tbody>
+
                 </table>
+
+
+                <h3>Search Student</h3>
+
+                <input
+                    type="text"
+                    id="searchName"
+                    placeholder="Student Name"
+                >
+
+                <input
+                    type="text"
+                    id="searchReg"
+                    placeholder="Register Number"
+                >
+
+                <button onclick="searchStudent()">
+                    Search Student
+                </button>
+
+                <div id="studentResult"></div>
 
             </section>
 
 
             <!-- MARKS ENTRY -->
-            <section id="marks" class="content-section"
-                     style="display:none;">
+            <section id="marks" class="content-section" style="display:none;">
 
                 <h2>Marks Entry</h2>
 
@@ -200,19 +217,33 @@
                     <option value="">Select Student Name</option>
                 </select>
 
-                <input type="number" id="mark1"
-                       placeholder="Subject 1 Marks"
-                       min="0" max="100">
+                <input
+                    type="number"
+                    id="mark1"
+                    placeholder="Subject 1 Marks"
+                    min="0"
+                    max="100"
+                >
 
-                <input type="number" id="mark2"
-                       placeholder="Subject 2 Marks"
-                       min="0" max="100">
+                <input
+                    type="number"
+                    id="mark2"
+                    placeholder="Subject 2 Marks"
+                    min="0"
+                    max="100"
+                >
 
-                <input type="number" id="mark3"
-                       placeholder="Subject 3 Marks"
-                       min="0" max="100">
+                <input
+                    type="number"
+                    id="mark3"
+                    placeholder="Subject 3 Marks"
+                    min="0"
+                    max="100"
+                >
 
-                <button onclick="saveMarks()">Save Marks</button>
+                <button onclick="saveMarks()">
+                    Save Marks
+                </button>
 
                 <div id="marksResult"></div>
 
@@ -220,17 +251,21 @@
 
 
             <!-- ATTENDANCE -->
-            <section id="attendance" class="content-section"
-                     style="display:none;">
+            <section id="attendance" class="content-section" style="display:none;">
 
-                <h2>Student Attendance</h2>
+                <h2>Attendance</h2>
 
-                <input type="text" id="attendanceReg"
-                       placeholder="Register Number">
+                <input
+                    type="text"
+                    id="attendanceReg"
+                    placeholder="Register Number"
+                >
 
                 <select id="attendanceStatus">
+
                     <option value="Present">Present</option>
                     <option value="Absent">Absent</option>
+
                 </select>
 
                 <button onclick="saveAttendance()">
@@ -243,16 +278,16 @@
 
 
             <!-- STUDENT RANK -->
-            <section id="rank" class="content-section"
-                     style="display:none;">
+            <section id="rank" class="content-section" style="display:none;">
 
                 <h2>Student Rank</h2>
 
                 <table>
+
                     <thead>
                         <tr>
                             <th>Rank</th>
-                            <th>Student Name</th>
+                            <th>Name</th>
                             <th>Register Number</th>
                             <th>Total Marks</th>
                             <th>Percentage</th>
@@ -261,19 +296,22 @@
                     </thead>
 
                     <tbody id="rankTable"></tbody>
+
                 </table>
 
             </section>
 
 
             <!-- REPORTS -->
-            <section id="reports" class="content-section"
-                     style="display:none;">
+            <section id="reports" class="content-section" style="display:none;">
 
-                <h2>Student Academic Report</h2>
+                <h2>Reports</h2>
 
-                <input type="text" id="reportReg"
-                       placeholder="Enter Register Number">
+                <input
+                    type="text"
+                    id="reportReg"
+                    placeholder="Enter Register Number"
+                >
 
                 <button onclick="generateReport()">
                     View Report
@@ -283,27 +321,15 @@
 
             </section>
 
+
         </main>
 
     </div>
 
-</div>
 
-
-<script src="script.js"></script>
-
-<!-- PASSWORD EYE FUNCTION -->
-<script>
-function togglePassword() {
-    const password = document.getElementById("password");
-
-    if (password.type === "password") {
-        password.type = "text";
-    } else {
-        password.type = "password";
-    }
-}
-</script>
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
 
 </body>
+
 </html>
