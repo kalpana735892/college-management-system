@@ -80,6 +80,94 @@ function saveData() {
 
 saveData();
 
+
+// ==========================================
+// MARKS ENTRY DROPDOWN
+// ==========================================
+
+function updateMarksDropdowns() {
+
+    const regDropdown = document.getElementById("marksReg");
+    const nameDropdown = document.getElementById("marksName");
+
+    if (!regDropdown || !nameDropdown) return;
+
+    const selectedReg = regDropdown.value;
+    const selectedName = nameDropdown.value;
+
+    regDropdown.innerHTML =
+        '<option value="">Select Register Number</option>';
+
+    nameDropdown.innerHTML =
+        '<option value="">Select Student Name</option>';
+
+    students.forEach(function(student) {
+
+        const regOption = document.createElement("option");
+        regOption.value = student.reg;
+        regOption.textContent = student.reg;
+        regDropdown.appendChild(regOption);
+
+        const nameOption = document.createElement("option");
+        nameOption.value = student.reg;
+        nameOption.textContent = student.name;
+        nameDropdown.appendChild(nameOption);
+
+    });
+
+    if (students.some(function(student) {
+        return student.reg === selectedReg;
+    })) {
+        regDropdown.value = selectedReg;
+    }
+
+    if (students.some(function(student) {
+        return student.reg === selectedName;
+    })) {
+        nameDropdown.value = selectedName;
+    }
+
+    syncMarksDropdowns();
+}
+
+
+// REGISTER NUMBER AND NAME CONNECTION
+function syncMarksDropdowns() {
+
+    const regDropdown = document.getElementById("marksReg");
+    const nameDropdown = document.getElementById("marksName");
+
+    if (!regDropdown || !nameDropdown) return;
+
+    const reg = regDropdown.value;
+
+    if (!reg) {
+        nameDropdown.value = "";
+        return;
+    }
+
+    nameDropdown.value = reg;
+}
+
+
+// DROPDOWN EVENTS
+document.getElementById("marksReg").addEventListener("change", function() {
+
+    syncMarksDropdowns();
+
+});
+
+document.getElementById("marksName").addEventListener("change", function() {
+
+    const selectedReg = this.value;
+
+    document.getElementById("marksReg").value = selectedReg;
+
+    syncMarksDropdowns();
+
+});
+
+
 // LOGIN
 function login(event) {
     event.preventDefault();
@@ -88,6 +176,7 @@ function login(event) {
     const password = document.getElementById("password").value;
 
     if (username === USERNAME && password === PASSWORD) {
+
         document.getElementById("loginPage").style.display = "none";
         document.getElementById("dashboardPage").style.display = "block";
 
@@ -96,25 +185,34 @@ function login(event) {
         updateDashboard();
         displayStudentTable();
         displayRankTable();
+        updateMarksDropdowns();
+
         showSection("dashboard");
 
     } else {
+
         document.getElementById("loginMessage").textContent =
             "Invalid Username or Password";
+
     }
 }
 
+
 // LOGOUT
 function logout() {
+
     document.getElementById("dashboardPage").style.display = "none";
     document.getElementById("loginPage").style.display = "flex";
 
     document.getElementById("username").value = "";
     document.getElementById("password").value = "";
+
 }
+
 
 // SHOW SECTION
 function showSection(sectionId) {
+
     const sections = document.querySelectorAll(".content-section");
 
     sections.forEach(function(section) {
@@ -135,25 +233,36 @@ function showSection(sectionId) {
         displayStudentTable();
     }
 
+    if (sectionId === "marks") {
+        updateMarksDropdowns();
+    }
+
     if (sectionId === "rank") {
         displayRankTable();
     }
+
 }
+
 
 // STUDENT TOTAL, PERCENTAGE AND GRADE
 function getTotal(student) {
+
     return student.marks
         .slice(0, 3)
         .reduce(function(total, mark) {
             return total + Number(mark);
         }, 0);
+
 }
 
 function getPercentage(student) {
+
     return (getTotal(student) / 300) * 100;
+
 }
 
 function getGrade(student) {
+
     const percentage = getPercentage(student);
 
     if (percentage >= 90) return "A+";
@@ -163,17 +272,23 @@ function getGrade(student) {
     if (percentage >= 50) return "D";
 
     return "F";
+
 }
+
 
 // STUDENT RANK
 function getStudentRanks() {
+
     return [...students].sort(function(a, b) {
         return getTotal(b) - getTotal(a);
     });
+
 }
+
 
 // ADD STUDENT
 function addStudent() {
+
     const name = document.getElementById("name").value.trim();
     const reg = document.getElementById("reg").value.trim();
     const department = document.getElementById("department").value.trim();
@@ -209,12 +324,16 @@ function addStudent() {
     displayStudentTable();
     updateDashboard();
     displayRankTable();
+    updateMarksDropdowns();
 
     alert("Student added successfully");
+
 }
+
 
 // DISPLAY STUDENT TABLE
 function displayStudentTable() {
+
     const table = document.getElementById("studentTable");
 
     if (!table) return;
@@ -222,12 +341,15 @@ function displayStudentTable() {
     table.innerHTML = "";
 
     students.forEach(function(student) {
+
         const row = document.createElement("tr");
 
         [student.name, student.reg, student.department].forEach(function(value) {
+
             const cell = document.createElement("td");
             cell.textContent = value;
             row.appendChild(cell);
+
         });
 
         const actionCell = document.createElement("td");
@@ -242,11 +364,15 @@ function displayStudentTable() {
         actionCell.appendChild(deleteButton);
         row.appendChild(actionCell);
         table.appendChild(row);
+
     });
+
 }
+
 
 // DELETE STUDENT
 function deleteStudent(reg) {
+
     const confirmDelete = confirm("Do you want to delete this student?");
 
     if (!confirmDelete) return;
@@ -256,17 +382,22 @@ function deleteStudent(reg) {
     });
 
     saveData();
+
     displayStudentTable();
     displayRankTable();
     updateDashboard();
+    updateMarksDropdowns();
 
     document.getElementById("studentResult").innerHTML = "";
 
     alert("Student deleted successfully");
+
 }
+
 
 // FIND STUDENT
 function searchStudent() {
+
     const name = document.getElementById("searchName").value.trim().toLowerCase();
     const reg = document.getElementById("searchReg").value.trim();
 
@@ -306,11 +437,15 @@ function searchStudent() {
             <p><b>Attendance:</b> ${escapeHTML(student.attendance)}</p>
         </div>
     `;
+
 }
+
 
 // SAFE DISPLAY TEXT
 function escapeHTML(value) {
+
     return String(value).replace(/[&<>"']/g, function(character) {
+
         return {
             "&": "&amp;",
             "<": "&lt;",
@@ -318,12 +453,16 @@ function escapeHTML(value) {
             '"': "&quot;",
             "'": "&#39;"
         }[character];
+
     });
+
 }
+
 
 // SAVE MARKS
 function saveMarks() {
-    const reg = document.getElementById("marksReg").value.trim();
+
+    const reg = document.getElementById("marksReg").value;
 
     const marks = [
         "mark1", "mark2", "mark3"
@@ -334,8 +473,10 @@ function saveMarks() {
     if (!reg || marks.some(function(mark) {
         return mark === "" || Number(mark) < 0 || Number(mark) > 100;
     })) {
-        alert("Enter Register Number and all three marks (0 to 100)");
+
+        alert("Select Register Number and enter all three marks (0 to 100)");
         return;
+
     }
 
     const student = students.find(function(item) {
@@ -350,19 +491,26 @@ function saveMarks() {
     student.marks = marks.map(Number);
 
     saveData();
+
     displayRankTable();
     updateDashboard();
 
     document.getElementById("marksResult").textContent =
         "Marks saved successfully. Total: " + getTotal(student) + " / 300";
 
-    ["marksReg", "mark1", "mark2", "mark3"].forEach(function(id) {
+    document.getElementById("marksReg").value = "";
+    document.getElementById("marksName").value = "";
+
+    ["mark1", "mark2", "mark3"].forEach(function(id) {
         document.getElementById(id).value = "";
     });
+
 }
+
 
 // SAVE ATTENDANCE
 function saveAttendance() {
+
     const reg = document.getElementById("attendanceReg").value.trim();
     const status = document.getElementById("attendanceStatus").value;
 
@@ -384,10 +532,13 @@ function saveAttendance() {
         student.name + " attendance saved as " + status;
 
     document.getElementById("attendanceReg").value = "";
+
 }
+
 
 // UPDATE DASHBOARD
 function updateDashboard() {
+
     document.getElementById("totalStudents").textContent = students.length;
 
     const present = students.filter(function(student) {
@@ -400,10 +551,13 @@ function updateDashboard() {
 
     document.getElementById("presentStudents").textContent = present;
     document.getElementById("absentStudents").textContent = absent;
+
 }
+
 
 // DISPLAY RANK TABLE
 function displayRankTable() {
+
     const table = document.getElementById("rankTable");
 
     if (!table) return;
@@ -411,6 +565,7 @@ function displayRankTable() {
     table.innerHTML = "";
 
     getStudentRanks().forEach(function(student, index) {
+
         const row = document.createElement("tr");
 
         const values = [
@@ -423,17 +578,23 @@ function displayRankTable() {
         ];
 
         values.forEach(function(value) {
+
             const cell = document.createElement("td");
             cell.textContent = value;
             row.appendChild(cell);
+
         });
 
         table.appendChild(row);
+
     });
+
 }
+
 
 // GENERATE STUDENT REPORT
 function generateReport() {
+
     const reg = document.getElementById("reportReg").value.trim();
     const result = document.getElementById("reportResult");
 
@@ -490,7 +651,9 @@ function generateReport() {
             </table>
         </div>
     `;
+
 }
+
 
 // INITIAL SAVE
 saveData();
