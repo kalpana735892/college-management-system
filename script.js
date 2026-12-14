@@ -63,6 +63,8 @@ try {
     students = students.map(function(student) {
         return {
             ...student,
+            name: String(student.name || ""),
+            reg: String(student.reg || ""),
             marks: Array.isArray(student.marks)
                 ? student.marks.slice(0, 3).map(Number)
                 : [0, 0, 0],
@@ -93,7 +95,6 @@ function updateMarksDropdowns() {
     if (!regDropdown || !nameDropdown) return;
 
     const selectedReg = regDropdown.value;
-    const selectedName = nameDropdown.value;
 
     regDropdown.innerHTML =
         '<option value="">Select Register Number</option>';
@@ -104,30 +105,24 @@ function updateMarksDropdowns() {
     students.forEach(function(student) {
 
         const regOption = document.createElement("option");
-        regOption.value = student.reg;
-        regOption.textContent = student.reg;
+        regOption.value = String(student.reg);
+        regOption.textContent = String(student.reg);
         regDropdown.appendChild(regOption);
 
         const nameOption = document.createElement("option");
-        nameOption.value = student.reg;
+        nameOption.value = String(student.reg);
         nameOption.textContent = student.name;
         nameDropdown.appendChild(nameOption);
 
     });
 
     if (students.some(function(student) {
-        return student.reg === selectedReg;
+        return String(student.reg) === selectedReg;
     })) {
         regDropdown.value = selectedReg;
+        nameDropdown.value = selectedReg;
     }
 
-    if (students.some(function(student) {
-        return student.reg === selectedName;
-    })) {
-        nameDropdown.value = selectedName;
-    }
-
-    syncMarksDropdowns();
 }
 
 
@@ -141,31 +136,43 @@ function syncMarksDropdowns() {
 
     const reg = regDropdown.value;
 
-    if (!reg) {
-        nameDropdown.value = "";
-        return;
-    }
-
     nameDropdown.value = reg;
 }
 
 
 // DROPDOWN EVENTS
-document.getElementById("marksReg").addEventListener("change", function() {
+function setupMarksDropdownEvents() {
 
-    syncMarksDropdowns();
+    const regDropdown = document.getElementById("marksReg");
+    const nameDropdown = document.getElementById("marksName");
 
-});
+    if (!regDropdown || !nameDropdown) return;
 
-document.getElementById("marksName").addEventListener("change", function() {
+    regDropdown.addEventListener("change", function() {
+        syncMarksDropdowns();
+    });
 
-    const selectedReg = this.value;
+    nameDropdown.addEventListener("change", function() {
+        regDropdown.value = this.value;
+        syncMarksDropdowns();
+    });
 
-    document.getElementById("marksReg").value = selectedReg;
+    updateMarksDropdowns();
+}
 
-    syncMarksDropdowns();
 
-});
+// INITIALIZE DROPDOWNS AFTER HTML LOADS
+if (document.readyState === "loading") {
+
+    document.addEventListener("DOMContentLoaded", function() {
+        setupMarksDropdownEvents();
+    });
+
+} else {
+
+    setupMarksDropdownEvents();
+
+}
 
 
 // LOGIN
