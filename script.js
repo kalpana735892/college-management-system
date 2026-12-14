@@ -15,15 +15,12 @@ const PASSWORD = "kalpana123";
 function togglePassword() {
     const password = document.getElementById("password");
 
-    if (password.type === "password") {
-        password.type = "text";
-    } else {
-        password.type = "password";
-    }
+    password.type = password.type === "password" ? "text" : "password";
 }
 
 // ==========================================
 // DEFAULT STUDENTS
+// 3 SUBJECTS - 100 MARKS EACH
 // ==========================================
 
 const defaultStudents = [
@@ -31,28 +28,28 @@ const defaultStudents = [
         name: "Kalpana S",
         reg: "25582663",
         department: "Computer Engineering",
-        marks: [90, 90, 90, 90, 90],
+        marks: [90, 90, 90],
         attendance: "Present"
     },
     {
         name: "Kalaiselvi G",
         reg: "25582662",
         department: "Computer Engineering",
-        marks: [80, 80, 80, 80, 80],
+        marks: [80, 80, 80],
         attendance: "Present"
     },
     {
         name: "Karthika P",
         reg: "25582665",
         department: "Computer Engineering",
-        marks: [85, 85, 85, 85, 85],
+        marks: [85, 85, 85],
         attendance: "Present"
     },
     {
         name: "Manimeghalai R",
         reg: "25582666",
         department: "Computer Engineering",
-        marks: [80, 80, 80, 80, 80],
+        marks: [80, 80, 80],
         attendance: "Present"
     }
 ];
@@ -65,11 +62,26 @@ let students = [];
 
 try {
     const savedStudents = localStorage.getItem("srnmStudents");
-    students = savedStudents ? JSON.parse(savedStudents) : defaultStudents;
+
+    students = savedStudents
+        ? JSON.parse(savedStudents)
+        : defaultStudents;
 
     if (!Array.isArray(students)) {
         students = defaultStudents;
     }
+
+    // Convert old 5-subject data into 3-subject data
+    students = students.map(function(student) {
+        return {
+            ...student,
+            marks: Array.isArray(student.marks)
+                ? student.marks.slice(0, 3).map(Number)
+                : [0, 0, 0],
+            attendance: student.attendance || "Present"
+        };
+    });
+
 } catch (error) {
     students = defaultStudents;
 }
@@ -77,6 +89,9 @@ try {
 function saveData() {
     localStorage.setItem("srnmStudents", JSON.stringify(students));
 }
+
+// Save converted student data
+saveData();
 
 // ==========================================
 // LOGIN
@@ -98,6 +113,7 @@ function login(event) {
         displayStudentTable();
         displayRankTable();
         showSection("dashboard");
+
     } else {
         document.getElementById("loginMessage").textContent =
             "Invalid Username or Password";
@@ -113,8 +129,6 @@ function logout() {
     document.getElementById("loginPage").style.display = "flex";
 
     document.getElementById("username").value = "";
-    document.getElementById("password").value = " ";
-
     document.getElementById("password").value = "";
 }
 
@@ -153,13 +167,15 @@ function showSection(sectionId) {
 // ==========================================
 
 function getTotal(student) {
-    return student.marks.reduce(function(total, mark) {
-        return total + Number(mark);
-    }, 0);
+    return student.marks
+        .slice(0, 3)
+        .reduce(function(total, mark) {
+            return total + Number(mark);
+        }, 0);
 }
 
 function getPercentage(student) {
-    return getTotal(student) / 5;
+    return (getTotal(student) / 300) * 100;
 }
 
 function getGrade(student) {
@@ -211,7 +227,7 @@ function addStudent() {
         name: name,
         reg: reg,
         department: department,
-        marks: [0, 0, 0, 0, 0],
+        marks: [0, 0, 0],
         attendance: "Present"
     });
 
@@ -320,7 +336,10 @@ function searchStudent() {
             <p><b>Name:</b> ${escapeHTML(student.name)}</p>
             <p><b>Register Number:</b> ${escapeHTML(student.reg)}</p>
             <p><b>Department:</b> ${escapeHTML(student.department)}</p>
-            <p><b>Total Marks:</b> ${getTotal(student)} / 500</p>
+            <p><b>Subject 1:</b> ${student.marks[0]}</p>
+            <p><b>Subject 2:</b> ${student.marks[1]}</p>
+            <p><b>Subject 3:</b> ${student.marks[2]}</p>
+            <p><b>Total Marks:</b> ${getTotal(student)} / 300</p>
             <p><b>Percentage:</b> ${getPercentage(student).toFixed(2)}%</p>
             <p><b>Grade:</b> ${getGrade(student)}</p>
             <p><b>Rank:</b> ${rank}</p>
@@ -346,14 +365,14 @@ function escapeHTML(value) {
 }
 
 // ==========================================
-// SAVE MARKS
+// SAVE MARKS - ONLY 3 SUBJECTS
 // ==========================================
 
 function saveMarks() {
     const reg = document.getElementById("marksReg").value.trim();
 
     const marks = [
-        "mark1", "mark2", "mark3", "mark4", "mark5"
+        "mark1", "mark2", "mark3"
     ].map(function(id) {
         return document.getElementById(id).value;
     });
@@ -361,7 +380,7 @@ function saveMarks() {
     if (!reg || marks.some(function(mark) {
         return mark === "" || Number(mark) < 0 || Number(mark) > 100;
     })) {
-        alert("Enter Register Number and all five marks (0 to 100)");
+        alert("Enter Register Number and all three marks (0 to 100)");
         return;
     }
 
@@ -381,9 +400,9 @@ function saveMarks() {
     updateDashboard();
 
     document.getElementById("marksResult").textContent =
-        "Marks saved successfully. Total: " + getTotal(student) + " / 500";
+        "Marks saved successfully. Total: " + getTotal(student) + " / 300";
 
-    ["marksReg", "mark1", "mark2", "mark3", "mark4", "mark5"].forEach(function(id) {
+    ["marksReg", "mark1", "mark2", "mark3"].forEach(function(id) {
         document.getElementById(id).value = "";
     });
 }
@@ -453,7 +472,7 @@ function displayRankTable() {
             index + 1,
             student.name,
             student.reg,
-            getTotal(student) + " / 500",
+            getTotal(student) + " / 300",
             getPercentage(student).toFixed(2) + "%",
             getGrade(student)
         ];
@@ -498,9 +517,7 @@ function generateReport() {
             <p><b>Subject 1:</b> ${student.marks[0]}</p>
             <p><b>Subject 2:</b> ${student.marks[1]}</p>
             <p><b>Subject 3:</b> ${student.marks[2]}</p>
-            <p><b>Subject 4:</b> ${student.marks[3]}</p>
-            <p><b>Subject 5:</b> ${student.marks[4]}</p>
-            <p><b>Total:</b> ${getTotal(student)} / 500</p>
+            <p><b>Total:</b> ${getTotal(student)} / 300</p>
             <p><b>Percentage:</b> ${getPercentage(student).toFixed(2)}%</p>
             <p><b>Grade:</b> ${getGrade(student)}</p>
             <p><b>Rank:</b> ${rank}</p>
