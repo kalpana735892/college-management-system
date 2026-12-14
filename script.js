@@ -8,21 +8,13 @@
 const USERNAME = "kalpana";
 const PASSWORD = "kalpana123";
 
-// ==========================================
 // PASSWORD EYE ICON
-// ==========================================
-
 function togglePassword() {
     const password = document.getElementById("password");
-
     password.type = password.type === "password" ? "text" : "password";
 }
 
-// ==========================================
 // DEFAULT STUDENTS
-// 3 SUBJECTS - 100 MARKS EACH
-// ==========================================
-
 const defaultStudents = [
     {
         name: "Kalpana S",
@@ -54,10 +46,7 @@ const defaultStudents = [
     }
 ];
 
-// ==========================================
 // LOAD STUDENT DATA
-// ==========================================
-
 let students = [];
 
 try {
@@ -71,7 +60,6 @@ try {
         students = defaultStudents;
     }
 
-    // Convert old 5-subject data into 3-subject data
     students = students.map(function(student) {
         return {
             ...student,
@@ -90,13 +78,9 @@ function saveData() {
     localStorage.setItem("srnmStudents", JSON.stringify(students));
 }
 
-// Save converted student data
 saveData();
 
-// ==========================================
 // LOGIN
-// ==========================================
-
 function login(event) {
     event.preventDefault();
 
@@ -120,10 +104,7 @@ function login(event) {
     }
 }
 
-// ==========================================
 // LOGOUT
-// ==========================================
-
 function logout() {
     document.getElementById("dashboardPage").style.display = "none";
     document.getElementById("loginPage").style.display = "flex";
@@ -132,10 +113,7 @@ function logout() {
     document.getElementById("password").value = "";
 }
 
-// ==========================================
 // SHOW SECTION
-// ==========================================
-
 function showSection(sectionId) {
     const sections = document.querySelectorAll(".content-section");
 
@@ -162,10 +140,7 @@ function showSection(sectionId) {
     }
 }
 
-// ==========================================
 // STUDENT TOTAL, PERCENTAGE AND GRADE
-// ==========================================
-
 function getTotal(student) {
     return student.marks
         .slice(0, 3)
@@ -190,20 +165,14 @@ function getGrade(student) {
     return "F";
 }
 
-// ==========================================
 // STUDENT RANK
-// ==========================================
-
 function getStudentRanks() {
     return [...students].sort(function(a, b) {
         return getTotal(b) - getTotal(a);
     });
 }
 
-// ==========================================
 // ADD STUDENT
-// ==========================================
-
 function addStudent() {
     const name = document.getElementById("name").value.trim();
     const reg = document.getElementById("reg").value.trim();
@@ -244,10 +213,7 @@ function addStudent() {
     alert("Student added successfully");
 }
 
-// ==========================================
 // DISPLAY STUDENT TABLE
-// ==========================================
-
 function displayStudentTable() {
     const table = document.getElementById("studentTable");
 
@@ -279,10 +245,7 @@ function displayStudentTable() {
     });
 }
 
-// ==========================================
 // DELETE STUDENT
-// ==========================================
-
 function deleteStudent(reg) {
     const confirmDelete = confirm("Do you want to delete this student?");
 
@@ -302,10 +265,7 @@ function deleteStudent(reg) {
     alert("Student deleted successfully");
 }
 
-// ==========================================
 // FIND STUDENT
-// ==========================================
-
 function searchStudent() {
     const name = document.getElementById("searchName").value.trim().toLowerCase();
     const reg = document.getElementById("searchReg").value.trim();
@@ -348,10 +308,7 @@ function searchStudent() {
     `;
 }
 
-// ==========================================
 // SAFE DISPLAY TEXT
-// ==========================================
-
 function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, function(character) {
         return {
@@ -364,10 +321,7 @@ function escapeHTML(value) {
     });
 }
 
-// ==========================================
-// SAVE MARKS - ONLY 3 SUBJECTS
-// ==========================================
-
+// SAVE MARKS
 function saveMarks() {
     const reg = document.getElementById("marksReg").value.trim();
 
@@ -407,10 +361,7 @@ function saveMarks() {
     });
 }
 
-// ==========================================
 // SAVE ATTENDANCE
-// ==========================================
-
 function saveAttendance() {
     const reg = document.getElementById("attendanceReg").value.trim();
     const status = document.getElementById("attendanceStatus").value;
@@ -435,10 +386,7 @@ function saveAttendance() {
     document.getElementById("attendanceReg").value = "";
 }
 
-// ==========================================
 // UPDATE DASHBOARD
-// ==========================================
-
 function updateDashboard() {
     document.getElementById("totalStudents").textContent = students.length;
 
@@ -454,10 +402,7 @@ function updateDashboard() {
     document.getElementById("absentStudents").textContent = absent;
 }
 
-// ==========================================
 // DISPLAY RANK TABLE
-// ==========================================
-
 function displayRankTable() {
     const table = document.getElementById("rankTable");
 
@@ -487,13 +432,15 @@ function displayRankTable() {
     });
 }
 
-// ==========================================
 // GENERATE STUDENT REPORT
-// ==========================================
-
 function generateReport() {
     const reg = document.getElementById("reportReg").value.trim();
     const result = document.getElementById("reportResult");
+
+    if (!reg) {
+        result.textContent = "Please enter Register Number";
+        return;
+    }
 
     const student = students.find(function(item) {
         return item.reg === reg;
@@ -511,23 +458,39 @@ function generateReport() {
     result.innerHTML = `
         <div class="result-box">
             <h3>Student Academic Report</h3>
-            <p><b>Name:</b> ${escapeHTML(student.name)}</p>
-            <p><b>Register Number:</b> ${escapeHTML(student.reg)}</p>
-            <p><b>Department:</b> ${escapeHTML(student.department)}</p>
-            <p><b>Subject 1:</b> ${student.marks[0]}</p>
-            <p><b>Subject 2:</b> ${student.marks[1]}</p>
-            <p><b>Subject 3:</b> ${student.marks[2]}</p>
-            <p><b>Total:</b> ${getTotal(student)} / 300</p>
-            <p><b>Percentage:</b> ${getPercentage(student).toFixed(2)}%</p>
-            <p><b>Grade:</b> ${getGrade(student)}</p>
-            <p><b>Rank:</b> ${rank}</p>
-            <p><b>Attendance:</b> ${escapeHTML(student.attendance)}</p>
+            <table>
+                <tr>
+                    <th>Student Name</th>
+                    <td>${escapeHTML(student.name)}</td>
+                </tr>
+                <tr>
+                    <th>Register Number</th>
+                    <td>${escapeHTML(student.reg)}</td>
+                </tr>
+                <tr>
+                    <th>Total Marks</th>
+                    <td>${getTotal(student)} / 300</td>
+                </tr>
+                <tr>
+                    <th>Percentage</th>
+                    <td>${getPercentage(student).toFixed(2)}%</td>
+                </tr>
+                <tr>
+                    <th>Grade</th>
+                    <td>${getGrade(student)}</td>
+                </tr>
+                <tr>
+                    <th>Rank</th>
+                    <td>${rank}</td>
+                </tr>
+                <tr>
+                    <th>Attendance</th>
+                    <td>${escapeHTML(student.attendance)}</td>
+                </tr>
+            </table>
         </div>
     `;
 }
 
-// ==========================================
 // INITIAL SAVE
-// ==========================================
-
 saveData();
